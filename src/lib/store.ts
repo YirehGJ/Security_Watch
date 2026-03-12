@@ -9,6 +9,7 @@ export interface User {
   email: string;
   role: Role;
   avatar?: string;
+  bloodType?: string;
 }
 
 export interface Ticket {
@@ -50,7 +51,7 @@ export const useStore = create<AppStore>((set) => ({
   users: [
     { id: '1', name: 'Admin Central', email: 'admin@securitywatch.com', role: 'emergency' },
     { id: '2', name: 'Prof. Garcia', email: 'garcia@securitywatch.com', role: 'educator' },
-    { id: '3', name: 'Carlos Estudiante', email: 'carlos@securitywatch.com', role: 'student' },
+    { id: '3', name: 'Carlos Estudiante', email: 'carlos@securitywatch.com', role: 'student', bloodType: 'O+' },
   ],
   tickets: [
     {

@@ -38,7 +38,7 @@ export const Sidebar = () => {
       className={cn(
         "w-16 h-12 flex items-center justify-center rounded-[1.5rem] transition-all duration-300 border-2",
         filterSeverity === severity 
-          ? `${colorClass} text-white border-white` 
+          ? `${colorClass} text-white border-white scale-110 shadow-lg` 
           : "bg-black/20 text-slate-400 border-transparent hover:bg-black/40"
       )}
       title={`Filtrar ${severity}`}
@@ -69,10 +69,10 @@ export const Sidebar = () => {
 
           {currentUser.role === 'student' && (
             <>
-              <div className="w-16 h-12 flex items-center justify-center rounded-[1.5rem] bg-[#FCB400]/10 text-[#FCB400] cursor-pointer">
+              <div className="w-16 h-12 flex items-center justify-center rounded-[1.5rem] bg-[#FCB400]/10 text-[#FCB400] cursor-pointer hover:bg-[#FCB400]/25 transition-all">
                 <Ticket className="w-6 h-6" />
               </div>
-              <div className="w-16 h-12 flex items-center justify-center rounded-[1.5rem] bg-[#FCB400]/10 text-[#FCB400] cursor-pointer">
+              <div className="w-16 h-12 flex items-center justify-center rounded-[1.5rem] bg-[#FCB400]/10 text-[#FCB400] cursor-pointer hover:bg-[#FCB400]/25 transition-all">
                 <ClipboardList className="w-6 h-6" />
               </div>
             </>
@@ -80,10 +80,10 @@ export const Sidebar = () => {
 
           {currentUser.role === 'educator' && (
             <>
-              <div className="w-16 h-12 flex items-center justify-center rounded-[1.5rem] bg-[#FCB400]/10 text-[#FCB400] cursor-pointer">
+              <div className="w-16 h-12 flex items-center justify-center rounded-[1.5rem] bg-[#FCB400]/10 text-[#FCB400] cursor-pointer hover:bg-[#FCB400]/25 transition-all">
                 <Ticket className="w-6 h-6" />
               </div>
-              <div className="w-16 h-12 flex items-center justify-center rounded-[1.5rem] bg-[#FCB400]/10 text-[#FCB400] cursor-pointer">
+              <div className="w-16 h-12 flex items-center justify-center rounded-[1.5rem] bg-[#FCB400]/10 text-[#FCB400] cursor-pointer hover:bg-[#FCB400]/25 transition-all">
                 <AlertTriangle className="w-6 h-6" />
               </div>
             </>
@@ -99,14 +99,12 @@ export const Sidebar = () => {
         </nav>
 
         <div className="mt-auto flex flex-col gap-3">
-          {(currentUser.role === 'student' || currentUser.role === 'educator') && (
-            <button 
-              onClick={() => setShowCalendar(true)}
-              className="w-16 h-12 bg-[#FCB400]/20 text-[#FCB400] hover:bg-[#FCB400]/40 rounded-[1.5rem] flex items-center justify-center transition-all"
-            >
-              <CalendarIcon className="w-6 h-6" />
-            </button>
-          )}
+          <button 
+            onClick={() => setShowCalendar(true)}
+            className="w-16 h-12 bg-[#FCB400]/20 text-[#FCB400] hover:bg-[#FCB400]/40 rounded-[1.5rem] flex items-center justify-center transition-all"
+          >
+            <CalendarIcon className="w-6 h-6" />
+          </button>
 
           <Link 
             href="/dashboard/student/profile"
@@ -127,7 +125,7 @@ export const Sidebar = () => {
       <Dialog open={showCalendar} onOpenChange={setShowCalendar}>
         <DialogContent className="bg-[#0d0221] border-white/10 text-white sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-primary uppercase tracking-widest">Calendario de Seguridad</DialogTitle>
+            <DialogTitle className="text-primary uppercase tracking-widest font-black italic">Calendario de Seguridad</DialogTitle>
           </DialogHeader>
           <div className="p-4 flex justify-center">
             <Calendar mode="single" className="rounded-md border-none" />

@@ -16,6 +16,7 @@ import {
 import { useStore, Ticket, Severity } from '@/lib/store';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export default function EmergencyDashboard() {
@@ -53,6 +54,7 @@ export default function EmergencyDashboard() {
         </div>
 
         <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 min-h-0">
+          {/* Columna de Cards de Reportes */}
           <div className="lg:col-span-5 flex flex-col space-y-4">
             <div className="flex items-center justify-between px-2">
               <h3 className="font-black text-slate-400 text-xs uppercase tracking-widest">Incidencias Activas</h3>
@@ -66,21 +68,21 @@ export default function EmergencyDashboard() {
                 <div 
                   key={ticket.id} 
                   onClick={() => setSelectedTicket(ticket)}
-                  className={`p-5 rounded-[2rem] cursor-pointer transition-all duration-300 border-2 ${
+                  className={`p-5 rounded-[2.5rem] cursor-pointer transition-all duration-300 border-2 ${
                     selectedTicket?.id === ticket.id 
-                      ? 'bg-slate-900 border-primary text-white scale-[1.02] shadow-2xl' 
-                      : 'bg-slate-50 border-transparent hover:border-slate-200 text-slate-900'
+                      ? 'bg-slate-900 border-[#FCB400] text-white scale-[1.02] shadow-2xl' 
+                      : 'bg-slate-50 border-transparent hover:border-slate-200 text-slate-900 shadow-sm'
                   }`}
                 >
                   <div className="flex justify-between items-start mb-2">
                     <span className={`text-[10px] font-black px-3 py-1 rounded-full uppercase ${
                       ticket.severity === 'ALTO' ? 'bg-red-600 text-white' : 
-                      ticket.severity === 'MEDIO' ? 'bg-blue-600 text-white' : 'bg-amber-500 text-white'
+                      ticket.severity === 'MEDIO' ? 'bg-blue-600 text-white' : 'bg-[#FCB400] text-black'
                     }`}>{ticket.severity}</span>
                   </div>
                   <h4 className="font-black text-lg leading-tight uppercase italic">{ticket.title}</h4>
                   <div className="flex items-center gap-2 mt-4 text-[10px] opacity-60 font-black tracking-widest">
-                    <MapPin className="w-3 h-3" /> {ticket.location}
+                    <MapPin className="w-3 h-3" /> {ticket.location || 'UBICACIÓN DESCONOCIDA'}
                   </div>
                 </div>
               ))}
@@ -93,45 +95,56 @@ export default function EmergencyDashboard() {
             </div>
           </div>
 
-          <Card className="lg:col-span-7 bg-white border-slate-100 rounded-[3rem] flex flex-col overflow-hidden shadow-2xl border-4">
-            <CardContent className="flex-1 p-8">
+          {/* Detalles del Reporte Seleccionado */}
+          <Card className="lg:col-span-7 bg-white border-slate-100 rounded-[3rem] flex flex-col overflow-hidden shadow-2xl border-4 relative group">
+            <CardContent className="flex-1 p-10">
               {selectedTicket ? (
                 <div className="h-full flex flex-col space-y-8 animate-in fade-in duration-500">
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-full bg-slate-900 flex items-center justify-center text-white font-black">
+                  <div className="space-y-6">
+                    <div className="flex items-center gap-4">
+                      <div className="w-14 h-14 rounded-2xl bg-slate-900 flex items-center justify-center text-white font-black text-xl shadow-lg">
                         {selectedTicket.userName.charAt(0)}
                       </div>
                       <div>
-                        <h2 className="text-3xl font-black text-slate-900 leading-none uppercase italic">{selectedTicket.title}</h2>
-                        <p className="text-xs text-slate-400 font-bold tracking-widest uppercase mt-1">Reportado por {selectedTicket.userName}</p>
+                        <h2 className="text-3xl font-black text-slate-900 leading-none uppercase italic tracking-tighter">{selectedTicket.title}</h2>
+                        <p className="text-[10px] text-slate-400 font-bold tracking-[0.3em] uppercase mt-2">Reportado por {selectedTicket.userName}</p>
                       </div>
                     </div>
-                    <div className="p-6 bg-slate-50 rounded-3xl border border-slate-100">
-                      <p className="text-sm text-slate-600 leading-relaxed font-medium italic">"{selectedTicket.description}"</p>
+                    <div className="p-8 bg-slate-50 rounded-[2rem] border border-slate-100 shadow-inner">
+                      <p className="text-base text-slate-600 leading-relaxed font-medium italic">"{selectedTicket.description}"</p>
+                    </div>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <p className="text-[10px] text-slate-400 font-black uppercase tracking-widest mb-1">Fecha Reporte</p>
+                        <p className="text-xs font-bold text-slate-900">{new Date(selectedTicket.createdAt).toLocaleString()}</p>
+                      </div>
+                      <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <p className="text-[10px] text-slate-400 font-black uppercase tracking-widest mb-1">Severidad</p>
+                        <p className="text-xs font-bold text-slate-900">{selectedTicket.severity}</p>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="mt-auto grid grid-cols-1 gap-4">
+                  <div className="mt-auto">
                     <Button 
                       onClick={() => resolveTicket(selectedTicket.id)}
-                      className="w-full bg-green-500 hover:bg-green-600 text-white font-black py-8 rounded-[1.5rem] shadow-lg text-lg uppercase tracking-tighter"
+                      className="w-full bg-green-500 hover:bg-green-600 text-white font-black py-8 rounded-[1.5rem] shadow-[0_15px_30px_rgba(34,197,94,0.3)] text-xl uppercase tracking-tighter transition-all hover:scale-[1.02]"
                     >
-                      <CheckCircle2 className="w-6 h-6 mr-3" /> Marcar como Resuelto
+                      <CheckCircle2 className="w-7 h-7 mr-3" /> Marcar como Resuelto
                     </Button>
                   </div>
                 </div>
               ) : (
-                <div className="h-full flex flex-col items-center justify-center text-slate-200 space-y-4">
+                <div className="h-full flex flex-col items-center justify-center text-slate-200 space-y-6">
                   <AlertTriangle className="w-24 h-24 opacity-5" />
-                  <p className="font-black tracking-[0.3em] uppercase text-slate-300">Seleccione un reporte</p>
+                  <p className="font-black tracking-[0.4em] uppercase text-slate-300 text-sm">Seleccione una incidencia para gestionar</p>
                 </div>
               )}
             </CardContent>
           </Card>
         </div>
 
-        {/* Botón Flotante Alerta Global */}
+        {/* Botón Flotante Alerta Global - Campana Roja */}
         <div className="fixed bottom-12 right-12 z-50">
           <Button 
             onClick={() => setShowAlertModal(true)}
@@ -143,51 +156,51 @@ export default function EmergencyDashboard() {
       </div>
 
       <Dialog open={showAlertModal} onOpenChange={setShowAlertModal}>
-        <DialogContent className="bg-slate-900 border-red-600 border-4 rounded-[2.5rem] text-white">
+        <DialogContent className="bg-slate-900 border-red-600 border-4 rounded-[3rem] text-white p-10 max-w-2xl">
           <DialogHeader>
-            <DialogTitle className="text-3xl font-black uppercase text-red-500 italic tracking-tighter flex items-center gap-3">
-              <AlertTriangle className="w-8 h-8" /> EMISIÓN DE ALERTA GLOBAL
+            <DialogTitle className="text-4xl font-black uppercase text-red-500 italic tracking-tighter flex items-center gap-4">
+              <AlertTriangle className="w-10 h-10" /> EMISIÓN DE ALERTA GLOBAL
             </DialogTitle>
           </DialogHeader>
-          <div className="space-y-6 py-6">
-            <div className="space-y-2">
-              <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">Nivel de Amenaza</label>
+          <div className="space-y-8 py-8">
+            <div className="space-y-3">
+              <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.4em]">Nivel de Amenaza</label>
               <Select value={alertForm.severity} onValueChange={(v: Severity) => setAlertForm({ ...alertForm, severity: v })}>
-                <SelectTrigger className="bg-white/5 border-white/10 h-14 rounded-2xl">
+                <SelectTrigger className="bg-white/5 border-white/10 h-16 rounded-2xl text-lg font-bold">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="bg-slate-800 border-white/10 text-white">
-                  <SelectItem value="ALTO">CRÍTICO / ALTO</SelectItem>
-                  <SelectItem value="MEDIO">PRECAUCIÓN / MEDIO</SelectItem>
-                  <SelectItem value="BAJO">INFORMATIVO / BAJO</SelectItem>
+                  <SelectItem value="ALTO">NIVEL 1: CRÍTICO / ALTO</SelectItem>
+                  <SelectItem value="MEDIO">NIVEL 2: PRECAUCIÓN / MEDIO</SelectItem>
+                  <SelectItem value="BAJO">NIVEL 3: INFORMATIVO / BAJO</SelectItem>
                 </SelectContent>
               </Select>
             </div>
-            <div className="space-y-2">
-              <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">Encabezado de Alerta</label>
+            <div className="space-y-3">
+              <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.4em]">Título de la Alerta</label>
               <Input 
                 value={alertForm.title}
                 onChange={(e) => setAlertForm({ ...alertForm, title: e.target.value })}
-                placeholder="Ej. EVACUACIÓN INMEDIATA"
-                className="bg-white/5 border-white/10 h-14 rounded-2xl placeholder:text-white/20"
+                placeholder="Ej. EVACUACIÓN BLOQUE A"
+                className="bg-white/5 border-white/10 h-16 rounded-2xl placeholder:text-white/20 text-lg font-bold uppercase"
               />
             </div>
-            <div className="space-y-2">
-              <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">Instrucciones de Seguridad</label>
+            <div className="space-y-3">
+              <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.4em]">Instrucciones de Seguridad</label>
               <Textarea 
                 value={alertForm.body}
                 onChange={(e) => setAlertForm({ ...alertForm, body: e.target.value })}
-                placeholder="Indique las acciones a seguir por el personal y alumnos..."
-                className="bg-white/5 border-white/10 rounded-2xl min-h-[120px] placeholder:text-white/20"
+                placeholder="Escriba las acciones inmediatas que deben tomar los usuarios..."
+                className="bg-white/5 border-white/10 rounded-[2rem] min-h-[150px] placeholder:text-white/20 text-base font-medium leading-relaxed"
               />
             </div>
           </div>
           <DialogFooter>
             <Button 
               onClick={handleSendGlobalAlert}
-              className="w-full bg-red-600 text-white font-black py-8 rounded-2xl hover:bg-white hover:text-red-600 transition-all shadow-2xl text-xl tracking-tighter"
+              className="w-full bg-red-600 text-white font-black py-10 rounded-[2rem] hover:bg-white hover:text-red-600 transition-all shadow-[0_20px_50px_rgba(220,38,38,0.3)] text-2xl tracking-tighter"
             >
-              <Send className="w-6 h-6 mr-3" /> EMITIR SEÑAL DE ALERTA
+              <Send className="w-8 h-8 mr-4" /> ACTIVAR SEÑAL DE EMERGENCIA
             </Button>
           </DialogFooter>
         </DialogContent>
