@@ -20,6 +20,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { cn } from '@/lib/utils';
 
 export default function EmergencyDashboard() {
   const { tickets, updateTicket, filterSeverity, setActiveAlert } = useStore();
@@ -70,17 +71,19 @@ export default function EmergencyDashboard() {
                 <div 
                   key={ticket.id} 
                   onClick={() => setSelectedTicket(ticket)}
-                  className={`p-6 rounded-[2rem] cursor-pointer transition-all duration-300 border-2 ${
+                  className={cn(
+                    "p-6 rounded-[2rem] cursor-pointer transition-all duration-300 border-2",
                     selectedTicket?.id === ticket.id 
                       ? 'bg-slate-900 border-[#FCB400] text-white scale-[1.02] shadow-[0_0_30px_rgba(252,180,0,0.2)]' 
                       : 'bg-white/5 border-transparent hover:border-white/10 text-white'
-                  }`}
+                  )}
                 >
                   <div className="flex justify-between items-start mb-3">
-                    <span className={`text-[9px] font-black px-2.5 py-1 rounded-full uppercase ${
+                    <span className={cn(
+                      "text-[9px] font-black px-2.5 py-1 rounded-full uppercase",
                       ticket.severity === 'ALTO' ? 'bg-red-600 text-white' : 
                       ticket.severity === 'MEDIO' ? 'bg-blue-600 text-white' : 'bg-[#FCB400] text-black'
-                    }`}>{ticket.severity}</span>
+                    )}>{ticket.severity}</span>
                     {ticket.type === 'REPORTE' ? <ClipboardList className="w-4 h-4 opacity-40" /> : <TicketIcon className="w-4 h-4 opacity-40" />}
                   </div>
                   <h4 className="font-black text-base leading-tight uppercase italic">{ticket.title}</h4>
@@ -99,7 +102,12 @@ export default function EmergencyDashboard() {
                 <div className="h-full flex flex-col space-y-8 animate-in fade-in duration-500">
                   <div className="space-y-6">
                     <div className="flex items-center gap-6">
-                      <div className="w-16 h-16 rounded-2xl bg-[#FCB400] flex items-center justify-center text-black font-black text-2xl shadow-[0_0_30px_rgba(252,180,0,0.3)] neon-amber">
+                      <div className={cn(
+                        "w-16 h-16 rounded-2xl flex items-center justify-center text-black font-black text-2xl shadow-2xl transition-all duration-500",
+                        selectedTicket.severity === 'ALTO' ? "bg-red-600 shadow-red-600/40" : 
+                        selectedTicket.severity === 'MEDIO' ? "bg-blue-600 shadow-blue-600/40" : 
+                        "bg-[#FCB400] shadow-[#FCB400]/40 neon-amber"
+                      )}>
                         {selectedTicket.userName.charAt(0)}
                       </div>
                       <div>
