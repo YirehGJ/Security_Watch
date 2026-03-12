@@ -13,7 +13,9 @@ import {
   Ticket as TicketIcon,
   ClipboardList,
   AlertTriangle,
-  Filter
+  Zap,
+  Info,
+  ShieldAlert
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Calendar } from '@/components/ui/calendar';
@@ -50,7 +52,7 @@ export const Sidebar = () => {
     return <Link href={href || '#'} title={title} className="outline-none">{content}</Link>;
   };
 
-  const renderFilterButton = (severity: Severity, colorClass: string, glowColor: string) => (
+  const renderFilterButton = (severity: Severity, Icon: any, colorClass: string, glowColor: string) => (
     <button
       onClick={() => setFilterSeverity(filterSeverity === severity ? 'ALL' : severity)}
       className={cn(
@@ -62,7 +64,7 @@ export const Sidebar = () => {
       )}
       title={`Filtrar ${severity}`}
     >
-      <Filter className="w-5 h-5" />
+      <Icon className="w-5 h-5" />
     </button>
   );
 
@@ -118,9 +120,9 @@ export const Sidebar = () => {
 
         {role === 'emergency' && (
           <div className="flex flex-col gap-5 pt-6 border-t border-white/5 w-full items-center">
-            {renderFilterButton('ALTO', 'bg-red-600', 'rgba(220,38,38,1)')}
-            {renderFilterButton('MEDIO', 'bg-blue-600', 'rgba(37,99,235,1)')}
-            {renderFilterButton('BAJO', 'bg-amber-500', 'rgba(245,158,11,1)')}
+            {renderFilterButton('ALTO', Zap, 'bg-red-600', 'rgba(220,38,38,1)')}
+            {renderFilterButton('MEDIO', ShieldAlert, 'bg-blue-600', 'rgba(37,99,235,1)')}
+            {renderFilterButton('BAJO', Info, 'bg-amber-500', 'rgba(245,158,11,1)')}
           </div>
         )}
       </nav>
