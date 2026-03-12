@@ -54,14 +54,15 @@ export const Sidebar = () => {
     <button
       onClick={() => setFilterSeverity(filterSeverity === severity ? 'ALL' : severity)}
       className={cn(
-        "w-12 h-12 flex items-center justify-center rounded-xl transition-all duration-300 border-2 shrink-0 outline-none",
+        "w-12 h-12 flex items-center justify-center rounded-xl transition-all duration-300 border-2 shrink-0 outline-none text-white",
+        colorClass,
         filterSeverity === severity 
-          ? `${colorClass} text-white border-white scale-110 shadow-[0_0_20px_${glowColor}]` 
-          : "bg-white/5 text-slate-500 border-transparent hover:bg-white/10"
+          ? `border-white scale-110 shadow-[0_0_25px_${glowColor}] ring-2 ring-white/10` 
+          : "border-transparent opacity-60 hover:opacity-100"
       )}
       title={`Filtrar ${severity}`}
     >
-      <Filter className="w-4 h-4" />
+      <Filter className="w-5 h-5" />
     </button>
   );
 
@@ -116,10 +117,10 @@ export const Sidebar = () => {
         )}
 
         {role === 'emergency' && (
-          <div className="flex flex-col gap-4 pt-4 border-t border-white/5 w-full items-center">
-            {renderFilterButton('ALTO', 'bg-red-600', 'rgba(220,38,38,0.8)')}
-            {renderFilterButton('MEDIO', 'bg-blue-600', 'rgba(37,99,235,0.8)')}
-            {renderFilterButton('BAJO', 'bg-amber-500', 'rgba(245,158,11,0.8)')}
+          <div className="flex flex-col gap-5 pt-6 border-t border-white/5 w-full items-center">
+            {renderFilterButton('ALTO', 'bg-red-600', 'rgba(220,38,38,1)')}
+            {renderFilterButton('MEDIO', 'bg-blue-600', 'rgba(37,99,235,1)')}
+            {renderFilterButton('BAJO', 'bg-amber-500', 'rgba(245,158,11,1)')}
           </div>
         )}
       </nav>
@@ -146,8 +147,8 @@ export const Sidebar = () => {
                 month: "w-full space-y-2",
                 table: "w-full border-collapse",
                 head_cell: "text-[#FCB400] rounded-md w-full font-black text-[9px] uppercase tracking-widest",
-                cell: "text-center text-xs p-0 relative focus-within:z-20 w-full",
-                day: "h-8 w-8 p-0 font-bold rounded-lg hover:bg-[#FCB400]/20 hover:text-[#FCB400] text-white transition-all",
+                cell: "text-center text-sm p-0 relative focus-within:z-20 w-full",
+                day: "h-9 w-9 p-0 font-bold rounded-lg hover:bg-[#FCB400]/20 hover:text-[#FCB400] text-white transition-all",
                 day_selected: "bg-[#FCB400] text-black hover:bg-white hover:text-black focus:bg-[#FCB400] focus:text-black neon-amber",
                 day_today: "bg-white/10 text-white border border-[#FCB400]/40",
               }}
