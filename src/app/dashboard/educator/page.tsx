@@ -1,92 +1,88 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { DashboardLayout } from '@/components/shared/DashboardLayout';
 import { CampusMap } from '@/components/shared/CampusMap';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Newspaper, Users, Clock, AlertTriangle } from 'lucide-react';
+import { Newspaper, Send, X } from 'lucide-react';
 import { useStore } from '@/lib/store';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 
 export default function EducatorDashboard() {
-  const { tickets, news } = useStore();
+  const { addNews } = useStore();
+  const [showPostModal, setShowPostModal] = useState(false);
+  const [newsForm, setNewsForm] = useState({ title: '', content: '' });
+
+  const handlePostNews = () => {
+    if (!newsForm.title || !newsForm.content) return;
+    addNews({
+      id: Math.random().toString(36).substr(2, 9),
+      ...newsForm,
+      createdAt: new Date().toISOString()
+    });
+    setNewsForm({ title: '', content: '' });
+    setShowPostModal(false);
+  };
 
   return (
     <DashboardLayout>
-      <div className="space-y-8">
-        <div className="flex justify-between items-end">
+      <div className="h-full flex flex-col space-y-6">
+        <div className="flex justify-between items-center">
           <div>
-            <h1 className="text-4xl font-bold text-slate-900 tracking-tight">GESTIÓN ACADÉMICA</h1>
-            <p className="text-[#FCB400] font-bold tracking-widest uppercase text-sm">Panel de Educador</p>
+            <h1 className="text-4xl font-black text-slate-900 tracking-tighter uppercase leading-none italic">SECURITY WATCH</h1>
+            <p className="text-[#FCB400] font-bold tracking-[0.2em] uppercase text-xs mt-1">Consola de Educador</p>
           </div>
-          <div className="flex gap-4">
-            <Button className="bg-[#FCB400] hover:bg-[#D39200] text-black font-bold px-6 rounded-xl">
-              <Newspaper className="w-4 h-4 mr-2" /> Nueva Noticia
-            </Button>
-          </div>
+          
+          <Button 
+            onClick={() => setShowPostModal(true)}
+            className="bg-[#FCB400] hover:bg-[#D39200] text-black font-black px-8 py-6 rounded-2xl shadow-[0_10px_25px_rgba(252,180,0,0.3)] transition-all hover:scale-105 border-none"
+          >
+            <Newspaper className="w-5 h-5 mr-2" /> PUBLICAR NOTICIA
+          </Button>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-8">
-            <CampusMap />
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <Card className="bg-slate-50 border-slate-200 shadow-sm rounded-[1.5rem]">
-                <CardHeader>
-                  <CardTitle className="text-lg flex items-center gap-2 text-slate-800">
-                    <Users className="w-5 h-5 text-[#FCB400]" /> Tickets de Estudiantes
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  {tickets.slice(0, 3).map(ticket => (
-                    <div key={ticket.id} className="p-4 rounded-xl bg-white border border-slate-200 hover:border-[#FCB400]/40 transition-all cursor-pointer">
-                      <div className="flex justify-between mb-1">
-                        <span className="text-[10px] font-bold text-[#FCB400] uppercase">{ticket.userName}</span>
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                          ticket.severity === 'ALTO' ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700'
-                        }`}>{ticket.severity}</span>
-                      </div>
-                      <h4 className="text-sm font-bold text-slate-900">{ticket.title}</h4>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-
-              <Card className="bg-slate-50 border-slate-200 shadow-sm rounded-[1.5rem]">
-                <CardHeader>
-                  <CardTitle className="text-lg flex items-center gap-2 text-slate-800">
-                    <Newspaper className="w-5 h-5 text-blue-500" /> Últimas Noticias
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  {news.map(item => (
-                    <div key={item.id} className="space-y-1">
-                      <h4 className="text-sm font-bold text-slate-900">{item.title}</h4>
-                      <p className="text-xs text-slate-600 line-clamp-2">{item.content}</p>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-
-          <div className="space-y-8">
-            <Card className="bg-red-50 border-red-200 shadow-sm rounded-[1.5rem] overflow-hidden">
-              <CardHeader className="bg-red-100 border-b border-red-200">
-                <CardTitle className="text-lg text-red-700 flex items-center gap-2 uppercase">
-                  <AlertTriangle className="w-5 h-5" /> Alertas Críticas
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-6 space-y-4 text-slate-800 font-medium">
-                <div className="border border-red-200 p-4 rounded-lg bg-white">
-                  <span className="text-[10px] font-bold text-red-600 block mb-1 uppercase">Importante</span>
-                  <p className="text-xs">Simulacro de evacuación programado para mañana 10:00 AM</p>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+        <div className="flex-1 relative rounded-[3rem] overflow-hidden border-[12px] border-slate-100 shadow-2xl">
+          <CampusMap />
         </div>
       </div>
+
+      <Dialog open={showPostModal} onOpenChange={setShowPostModal}>
+        <DialogContent className="bg-white border-none rounded-[2rem] text-slate-900">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-black uppercase text-primary italic">Nueva Noticia Campus</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <label className="text-xs font-black text-slate-400 uppercase tracking-widest">Título de la noticia</label>
+              <Input 
+                value={newsForm.title}
+                onChange={(e) => setNewsForm({ ...newsForm, title: e.target.value })}
+                placeholder="Ej. Mantenimiento de Biblioteca"
+                className="rounded-xl bg-slate-50 border-slate-100 focus:border-primary"
+              />
+            </div>
+            <div className="space-y-2">
+              <label className="text-xs font-black text-slate-400 uppercase tracking-widest">Contenido detallado</label>
+              <Textarea 
+                value={newsForm.content}
+                onChange={(e) => setNewsForm({ ...newsForm, content: e.target.value })}
+                placeholder="Escribe el mensaje para los alumnos..."
+                className="rounded-xl bg-slate-50 border-slate-100 min-h-[120px] focus:border-primary"
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button 
+              onClick={handlePostNews}
+              className="w-full bg-[#FCB400] text-black font-black py-6 rounded-xl hover:bg-black hover:text-white transition-all shadow-lg"
+            >
+              <Send className="w-5 h-5 mr-2" /> ENVIAR A TODOS LOS ALUMNOS
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </DashboardLayout>
   );
 }

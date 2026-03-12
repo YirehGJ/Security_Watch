@@ -1,9 +1,8 @@
-
 'use client';
 
 import React from 'react';
 import { useRouter } from 'next/navigation';
-import { useStore, Role, User } from '@/lib/store';
+import { useStore, Role } from '@/lib/store';
 import { WolfLogo } from './WolfLogo';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -20,58 +19,56 @@ export const RoleSelection = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-4 space-y-8 bg-black">
+    <div className="min-h-screen flex flex-col items-center justify-center p-4 space-y-12 bg-[#0d0221]">
       <div className="text-center space-y-2 animate-in fade-in slide-in-from-bottom-4 duration-700">
-        <WolfLogo className="w-24 h-24 mx-auto mb-4" />
-        <h1 className="text-5xl font-bold tracking-tighter text-primary">SENTINEL CAMPUS</h1>
-        <p className="text-xl font-medium tracking-[0.2em] text-primary/80 uppercase">Security Watch</p>
+        <WolfLogo className="w-32 h-32 mx-auto mb-6" />
+        <h1 className="text-7xl font-black tracking-tighter text-white italic">SECURITY WATCH</h1>
+        <p className="text-xl font-bold tracking-[0.4em] text-[#FCB400] uppercase">Advanced Shield System</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-5xl animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-6xl animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200">
         <RoleCard 
-          icon={<Users className="w-10 h-10" />}
-          title="Student"
-          description="Access map, report incidents, and receive safety alerts."
+          icon={<Users className="w-12 h-12" />}
+          title="Alumno"
+          description="Acceso a mapa, reportes rápidos y alertas en tiempo real."
           onClick={() => handleRoleSelect('student')}
-          color="teal"
+          color="amber"
         />
         <RoleCard 
-          icon={<GraduationCap className="w-10 h-10" />}
-          title="Educator"
-          description="Manage tickets, post news, and monitor campus safety."
+          icon={<GraduationCap className="w-12 h-12" />}
+          title="Educador"
+          description="Gestión académica, publicación de noticias y vigilancia."
           onClick={() => handleRoleSelect('educator')}
           color="amber"
         />
         <RoleCard 
-          icon={<Shield className="w-10 h-10" />}
-          title="Emergency Response"
-          description="Command center for critical incident management and AI analysis."
+          icon={<Shield className="w-12 h-12" />}
+          title="Emergencias"
+          description="Centro de mando, filtros de riesgo y alertas globales."
           onClick={() => handleRoleSelect('emergency')}
-          color="purple"
+          color="amber"
         />
       </div>
     </div>
   );
 };
 
-const RoleCard = ({ icon, title, description, onClick, color }: { icon: React.ReactNode, title: string, description: string, onClick: () => void, color: 'teal' | 'amber' | 'purple' }) => {
-  const glowClass = color === 'teal' ? 'hover:glowing-teal border-status-medio/30' : 
-                    color === 'amber' ? 'hover:glowing-amber border-primary/30' : 
-                    'hover:glowing-purple border-status-alto/30';
-  
+const RoleCard = ({ icon, title, description, onClick, color }: { icon: React.ReactNode, title: string, description: string, onClick: () => void, color: 'amber' }) => {
   return (
     <Card 
-      className={`bg-card/50 backdrop-blur-xl border transition-all duration-500 cursor-pointer group ${glowClass}`}
+      className="bg-white/5 backdrop-blur-xl border-white/10 hover:border-primary/50 transition-all duration-500 cursor-pointer group hover:bg-white/[0.08]"
       onClick={onClick}
     >
-      <CardContent className="p-8 flex flex-col items-center text-center space-y-4">
-        <div className={`p-4 rounded-2xl bg-white/5 group-hover:bg-primary/10 transition-colors duration-500 ${color === 'teal' ? 'text-status-medio' : color === 'amber' ? 'text-primary' : 'text-status-alto'}`}>
+      <CardContent className="p-10 flex flex-col items-center text-center space-y-6">
+        <div className="p-5 rounded-[2rem] bg-black/20 text-[#FCB400] group-hover:bg-[#FCB400] group-hover:text-black transition-all duration-500 shadow-lg">
           {icon}
         </div>
-        <h3 className="text-2xl font-bold text-white">{title}</h3>
-        <p className="text-muted-foreground text-sm leading-relaxed">{description}</p>
-        <Button className="w-full amber-gradient-btn mt-4">
-          Select Role
+        <div>
+          <h3 className="text-3xl font-black text-white uppercase italic">{title}</h3>
+          <p className="text-slate-400 text-sm leading-relaxed mt-2 font-medium">{description}</p>
+        </div>
+        <Button className="w-full bg-[#FCB400] hover:bg-white text-black font-black py-7 rounded-2xl shadow-[0_10px_30px_rgba(252,180,0,0.3)] text-lg uppercase tracking-tight">
+          ACCEDER
         </Button>
       </CardContent>
     </Card>
