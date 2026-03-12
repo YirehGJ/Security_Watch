@@ -16,7 +16,7 @@ export const WolfLogo = ({ className = "w-12 h-12", glow = true }: WolfLogoProps
         fill
         className={cn(
           "object-contain transition-all duration-700",
-          glow && "drop-shadow-[0_0_20px_rgba(255,255,255,0.8)]"
+          glow && "drop-shadow-[0_0_30px_rgba(255,255,255,1)] drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]"
         )}
         priority
       />
