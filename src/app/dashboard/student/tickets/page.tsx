@@ -41,15 +41,15 @@ export default function StudentTicketsPage() {
     <DashboardLayout>
       <div className="max-w-2xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
         <div>
-          <h1 className="text-4xl font-black text-slate-900 tracking-tighter uppercase italic flex items-center gap-4">
+          <h1 className="text-4xl font-black text-white tracking-tighter uppercase italic flex items-center gap-4 neon-text-amber">
             <TicketIcon className="w-10 h-10 text-[#FCB400]" /> Tickets de Soporte
           </h1>
-          <p className="text-slate-400 font-bold tracking-widest uppercase text-xs mt-2">
+          <p className="text-[#FCB400]/60 font-bold tracking-widest uppercase text-xs mt-2">
             Gestione sus solicitudes técnicas o de mantenimiento
           </p>
         </div>
 
-        <div className="bg-slate-50 border-2 border-slate-100 rounded-[3rem] p-10 shadow-sm space-y-8">
+        <div className="bg-black/40 border-2 border-white/5 rounded-[3rem] p-10 shadow-2xl space-y-8 backdrop-blur-xl">
           <div className="space-y-4">
             <div className="space-y-2">
               <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-2">Asunto del Ticket</label>
@@ -57,7 +57,7 @@ export default function StudentTicketsPage() {
                 value={form.title}
                 onChange={(e) => setForm({...form, title: e.target.value})}
                 placeholder="Ej. Falla en luminaria" 
-                className="rounded-2xl bg-white border-slate-200 h-14 font-bold shadow-sm focus:border-[#FCB400] transition-all"
+                className="rounded-2xl bg-white/5 border-white/10 h-14 font-bold text-white shadow-sm focus:border-[#FCB400] transition-all"
               />
             </div>
             <div className="space-y-2">
@@ -66,7 +66,7 @@ export default function StudentTicketsPage() {
                 value={form.location}
                 onChange={(e) => setForm({...form, location: e.target.value})}
                 placeholder="Ej. Pasillo Norte, Piso 2" 
-                className="rounded-2xl bg-white border-slate-200 h-14 font-bold shadow-sm focus:border-[#FCB400] transition-all"
+                className="rounded-2xl bg-white/5 border-white/10 h-14 font-bold text-white shadow-sm focus:border-[#FCB400] transition-all"
               />
             </div>
             <div className="space-y-2">
@@ -75,14 +75,14 @@ export default function StudentTicketsPage() {
                 value={form.description}
                 onChange={(e) => setForm({...form, description: e.target.value})}
                 placeholder="Detalle el inconveniente técnico aquí..." 
-                className="rounded-2xl bg-white border-slate-200 min-h-[150px] font-medium shadow-sm focus:border-[#FCB400] transition-all"
+                className="rounded-2xl bg-white/5 border-white/10 min-h-[150px] font-medium text-white shadow-sm focus:border-[#FCB400] transition-all"
               />
             </div>
           </div>
 
           <Button 
             onClick={handleSubmit} 
-            className="w-full bg-slate-900 text-white font-black py-10 rounded-3xl hover:bg-[#FCB400] hover:text-black transition-all shadow-xl text-xl uppercase tracking-tighter"
+            className="w-full bg-[#FCB400] text-black font-black py-10 rounded-3xl hover:bg-white transition-all shadow-[0_15px_30px_rgba(252,180,0,0.3)] text-xl uppercase tracking-tighter"
           >
             <Send className="w-7 h-7 mr-4" /> Enviar Solicitud a Central
           </Button>

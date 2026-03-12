@@ -38,7 +38,7 @@ export const Sidebar = () => {
       <div className={cn(
         "w-12 h-12 flex items-center justify-center rounded-xl transition-all duration-500 shrink-0",
         active 
-          ? "bg-[#FCB400] text-black shadow-[0_0_20px_rgba(252,180,0,0.6)] neon-amber" 
+          ? "bg-[#FCB400] text-black shadow-[0_0_20px_rgba(252,180,0,0.8)] neon-amber" 
           : "bg-white/5 text-[#FCB400] hover:bg-white/10"
       )}>
         <Icon className="w-5 h-5" />
@@ -58,7 +58,7 @@ export const Sidebar = () => {
       className={cn(
         "w-12 h-12 flex items-center justify-center rounded-xl transition-all duration-300 border-2 shrink-0 outline-none",
         filterSeverity === severity 
-          ? `${colorClass} text-white border-white scale-110 shadow-[0_0_15px_${glowColor}]` 
+          ? `${colorClass} text-white border-white scale-110 shadow-[0_0_20px_${glowColor}]` 
           : "bg-white/5 text-slate-500 border-transparent hover:bg-white/10"
       )}
       title={`Filtrar ${severity}`}
@@ -69,9 +69,9 @@ export const Sidebar = () => {
 
   return (
     <>
-      <aside className="w-20 h-screen flex flex-col items-center py-8 z-50 bg-black border-r border-white/5 shrink-0 overflow-hidden shadow-[10px_0_30px_rgba(0,0,0,0.5)]">
+      <aside className="w-20 h-screen flex flex-col items-center py-8 z-50 bg-black neon-sidebar-glow shrink-0 overflow-hidden">
         {/* Logo Section */}
-        <div className="w-14 h-14 bg-[#FCB400] rounded-2xl flex items-center justify-center shadow-[0_0_30px_rgba(252,180,0,0.4)] mb-10 shrink-0 neon-amber">
+        <div className="w-14 h-14 bg-[#FCB400] rounded-2xl flex items-center justify-center shadow-[0_0_30px_rgba(252,180,0,0.6)] mb-10 shrink-0 neon-amber">
           <WolfLogo className="w-10 h-10 text-black" />
         </div>
 
@@ -120,9 +120,9 @@ export const Sidebar = () => {
 
           {role === 'emergency' && (
             <div className="flex flex-col gap-4 pt-4 border-t border-white/5 w-full items-center">
-              {renderFilterButton('ALTO', 'bg-red-600', 'rgba(220,38,38,0.5)')}
-              {renderFilterButton('MEDIO', 'bg-blue-600', 'rgba(37,99,235,0.5)')}
-              {renderFilterButton('BAJO', 'bg-amber-500', 'rgba(245,158,11,0.5)')}
+              {renderFilterButton('ALTO', 'bg-red-600', 'rgba(220,38,38,0.8)')}
+              {renderFilterButton('MEDIO', 'bg-blue-600', 'rgba(37,99,235,0.8)')}
+              {renderFilterButton('BAJO', 'bg-amber-500', 'rgba(245,158,11,0.8)')}
             </div>
           )}
         </nav>
@@ -141,7 +141,7 @@ export const Sidebar = () => {
       </aside>
 
       <Dialog open={showCalendar} onOpenChange={setShowCalendar}>
-        <DialogContent className="bg-slate-950 border-white/10 text-white w-[95vw] max-w-md rounded-[3rem] p-8 shadow-[0_0_50px_rgba(252,180,0,0.1)]">
+        <DialogContent className="bg-slate-950 border-[#FCB400]/40 text-white w-[95vw] max-w-md rounded-[3rem] p-8 shadow-[0_0_50px_rgba(252,180,0,0.2)]">
           <DialogHeader>
             <DialogTitle className="text-[#FCB400] uppercase tracking-[0.3em] font-black italic text-center mb-6 neon-text-amber">
               Calendario de Vigilancia
