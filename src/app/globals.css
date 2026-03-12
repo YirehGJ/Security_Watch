@@ -1,43 +1,14 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 255 65% 5%;
-    --foreground: 0 0% 100%;
-    --card: 255 65% 8%;
-    --card-foreground: 0 0% 100%;
-    --popover: 255 65% 5%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 43 100% 49%;
-    --primary-foreground: 0 0% 0%;
-    --secondary: 255 65% 15%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 255 65% 12%;
-    --muted-foreground: 0 0% 70%;
-    --accent: 43 100% 49%;
-    --accent-foreground: 0 0% 0%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 255 65% 20%;
-    --input: 255 65% 20%;
-    --ring: 43 100% 49%;
-    --radius: 0.75rem;
-
-    /* Custom status colors */
-    --status-alto: 280 100% 60%;
-    --status-medio: 194 76% 54%;
-    --status-bajo: 43 100% 49%;
-  }
-
-  .dark {
     --background: 255 65% 3%;
     --foreground: 0 0% 100%;
-    --card: 255 65% 6%;
+    --card: 255 65% 5%;
     --card-foreground: 0 0% 100%;
-    --popover: 255 65% 3%;
+    --popover: 255 65% 4%;
     --popover-foreground: 0 0% 100%;
     --primary: 43 100% 49%;
     --primary-foreground: 0 0% 0%;
@@ -47,54 +18,52 @@
     --muted-foreground: 0 0% 70%;
     --accent: 43 100% 49%;
     --accent-foreground: 0 0% 0%;
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 255 65% 15%;
     --input: 255 65% 15%;
     --ring: 43 100% 49%;
+    --radius: 1.5rem;
   }
 }
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-white/5;
   }
   body {
-    @apply bg-background text-foreground font-body antialiased selection:bg-primary/30;
+    @apply bg-background text-foreground font-body antialiased;
     background-image: 
       radial-gradient(circle at 50% 50%, #170835 0%, #000000 100%);
     background-attachment: fixed;
   }
 }
 
-.glowing-amber {
-  box-shadow: 0 0 15px rgba(252, 180, 0, 0.3);
+.neon-amber {
+  box-shadow: 0 0 20px rgba(252, 180, 0, 0.4), inset 0 0 10px rgba(252, 180, 0, 0.2);
+  @apply border-[#FCB400]/40;
 }
 
-.glowing-teal {
-  box-shadow: 0 0 15px rgba(51, 185, 226, 0.3);
+.neon-text-amber {
+  text-shadow: 0 0 10px rgba(252, 180, 0, 0.6);
 }
 
-.glowing-purple {
-  box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+.glass-panel {
+  @apply bg-black/40 backdrop-blur-2xl border border-white/10;
 }
 
-.amber-gradient-btn {
-  background: linear-gradient(135deg, #FCB400 0%, #D39200 100%);
-  @apply text-black font-bold transition-all duration-300;
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-.amber-gradient-btn:hover {
-  @apply opacity-90 scale-[1.02];
-  box-shadow: 0 0 20px rgba(252, 180, 0, 0.5);
-}
-
-/* Custom Calendar Overrides for Space Grotesk and Colors */
-.rdp-day_selected {
-  background-color: hsl(280 100% 60%) !important;
-  color: white !important;
-}
-
-.rdp-head_cell {
-  @apply text-primary font-bold uppercase;
+/* Custom Calendar Overrides */
+.rdp {
+  --rdp-cell-size: 40px;
+  --rdp-accent-color: #FCB400;
+  --rdp-background-color: rgba(252, 180, 0, 0.2);
+  margin: 0;
 }
