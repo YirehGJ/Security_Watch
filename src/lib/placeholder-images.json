@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "campus-map",
-      "description": "Aerial view of a modern university campus layout",
-      "imageUrl": "https://picsum.photos/seed/campus-map/1200/800",
-      "imageHint": "campus map"
+      "description": "Tactical blueprint of a campus facility with high contrast and tech aesthetic",
+      "imageUrl": "https://picsum.photos/seed/tactical-grid-99/1200/800",
+      "imageHint": "tactical blueprint"
     },
     {
       "id": "news-1",
