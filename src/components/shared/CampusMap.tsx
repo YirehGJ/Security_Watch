@@ -1,4 +1,3 @@
-
 'use client';
 
 import React from 'react';
@@ -11,52 +10,35 @@ export const CampusMap = () => {
   const mapImage = PlaceHolderImages.find(img => img.id === 'campus-map');
 
   return (
-    <div className="relative w-full h-[500px] rounded-xl overflow-hidden border border-primary/20 bg-card group">
+    <div className="relative w-full h-[400px] rounded-[2rem] overflow-hidden border border-slate-200 bg-slate-100 group shadow-inner">
       {mapImage ? (
         <Image
           src={mapImage.imageUrl}
           alt={mapImage.description}
           fill
-          className="object-cover opacity-60 group-hover:scale-105 transition-transform duration-10000"
+          className="object-cover opacity-90 group-hover:scale-105 transition-transform duration-1000"
           data-ai-hint={mapImage.imageHint}
         />
       ) : (
-        <div className="w-full h-full bg-muted flex items-center justify-center">
-          <p>Map Loading...</p>
+        <div className="w-full h-full bg-slate-200 flex items-center justify-center">
+          <p className="text-slate-400 font-bold">Cargando Mapa...</p>
         </div>
       )}
 
-      {/* Stylized UI Overlays */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40 pointer-events-none" />
+      {/* Overlay gradiente para legibilidad */}
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent pointer-events-none" />
       
-      {/* Interactive Markers Mockup */}
+      {/* Marcadores */}
       <div className="absolute top-1/4 left-1/3 group/pin cursor-pointer">
-        <div className="relative">
-          <MapPin className="text-status-medio w-8 h-8 drop-shadow-[0_0_10px_rgba(51,185,226,0.8)] animate-bounce" />
-          <div className="absolute top-[-40px] left-1/2 -translate-x-1/2 bg-black/80 border border-status-medio px-2 py-1 rounded text-[10px] whitespace-nowrap opacity-0 group-hover/pin:opacity-100 transition-opacity">
-            Science Building
-          </div>
-        </div>
+        <MapPin className="text-blue-500 w-8 h-8 drop-shadow-lg animate-bounce" />
       </div>
 
       <div className="absolute bottom-1/3 right-1/4 group/pin cursor-pointer">
-        <div className="relative">
-          <MapPin className="text-primary w-8 h-8 drop-shadow-[0_0_10px_rgba(252,180,0,0.8)]" />
-          <div className="absolute top-[-40px] left-1/2 -translate-x-1/2 bg-black/80 border border-primary px-2 py-1 rounded text-[10px] whitespace-nowrap opacity-0 group-hover/pin:opacity-100 transition-opacity">
-            Main Library
-          </div>
-        </div>
+        <MapPin className="text-[#FCB400] w-8 h-8 drop-shadow-lg" />
       </div>
 
-      {/* Map Controls */}
-      <div className="absolute bottom-4 left-4 flex gap-2">
-        <Button size="sm" variant="outline" className="bg-black/50 border-white/20 hover:bg-black">
-          <Info className="w-4 h-4 mr-2" /> View Details
-        </Button>
-      </div>
-
-      <div className="absolute top-4 right-4 text-primary text-xs font-bold tracking-widest uppercase bg-black/60 px-3 py-1.5 rounded-full border border-primary/40 backdrop-blur-md">
-        Active Security Scanning
+      <div className="absolute top-4 right-4 text-black text-[10px] font-bold tracking-widest uppercase bg-[#FCB400] px-3 py-1.5 rounded-full shadow-lg border-none backdrop-blur-md">
+        Monitoreo en Vivo
       </div>
     </div>
   );

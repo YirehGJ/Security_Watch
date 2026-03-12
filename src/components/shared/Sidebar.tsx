@@ -9,7 +9,7 @@ import {
   LayoutDashboard, 
   User, 
   LogOut,
-  ChevronRight
+  Calendar as CalendarIcon
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -27,67 +27,62 @@ export const Sidebar = () => {
 
   const menuItems = {
     student: [
-      { name: 'Panel Principal', icon: <LayoutDashboard className="w-5 h-5" />, href: '/dashboard/student' },
-      { name: 'Perfil', icon: <User className="w-5 h-5" />, href: '/dashboard/student/profile' },
+      { name: 'Dashboard', icon: <LayoutDashboard className="w-6 h-6" />, href: '/dashboard/student' },
+      { name: 'Mi Perfil', icon: <User className="w-6 h-6" />, href: '/dashboard/student/profile' },
     ],
     educator: [
-      { name: 'Panel Principal', icon: <LayoutDashboard className="w-5 h-5" />, href: '/dashboard/educator' },
+      { name: 'Académico', icon: <LayoutDashboard className="w-6 h-6" />, href: '/dashboard/educator' },
     ],
     emergency: [
-      { name: 'Centro de Control', icon: <LayoutDashboard className="w-5 h-5" />, href: '/dashboard/emergency' },
+      { name: 'Operaciones', icon: <LayoutDashboard className="w-6 h-6" />, href: '/dashboard/emergency' },
     ],
   };
 
   const currentMenu = menuItems[currentUser.role] || [];
 
   return (
-    <aside className="w-64 min-h-screen bg-card/30 backdrop-blur-xl border-r border-white/5 flex flex-col fixed left-0 top-0 z-50">
-      <div className="p-6 flex flex-col items-center border-b border-white/5">
-        <WolfLogo className="w-12 h-12 mb-2" />
-        <h2 className="text-primary font-bold tracking-widest text-sm uppercase">Security Watch</h2>
-        <span className="text-[10px] text-muted-foreground uppercase tracking-widest opacity-50">Sentinel Campus</span>
+    <aside className="w-24 flex flex-col items-center py-6 gap-4 z-10">
+      {/* Contenedor del Logo - Estilo de la plantilla */}
+      <div className="w-16 h-16 bg-[#FCB400] rounded-2xl flex items-center justify-center shadow-lg mb-4">
+        <WolfLogo className="w-10 h-10 text-black" />
       </div>
 
-      <nav className="flex-1 p-4 space-y-2 mt-4">
+      {/* Navegación - Botones redondeados según plantilla */}
+      <nav className="flex-1 flex flex-col gap-3">
         {currentMenu.map((item) => {
           const isActive = pathname === item.href;
           return (
             <Link 
               key={item.href} 
               href={item.href}
+              title={item.name}
               className={cn(
-                "flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-300 group",
+                "w-16 h-12 flex items-center justify-center rounded-[1.5rem] transition-all duration-300",
                 isActive 
-                  ? "bg-primary/10 text-primary border border-primary/20 glowing-amber" 
-                  : "text-muted-foreground hover:bg-white/5 hover:text-white"
+                  ? "bg-[#FCB400] text-black shadow-md" 
+                  : "bg-[#FCB400]/20 text-[#FCB400] hover:bg-[#FCB400]/40"
               )}
             >
-              <div className={cn("transition-transform group-hover:scale-110", isActive && "text-primary")}>
-                {item.icon}
-              </div>
-              <span className="font-medium text-sm flex-1">{item.name}</span>
-              {isActive && <ChevronRight className="w-4 h-4" />}
+              {item.icon}
             </Link>
           );
         })}
       </nav>
 
-      <div className="p-4 border-t border-white/5">
-        <div className="flex items-center gap-3 p-3 mb-4 rounded-lg bg-white/5">
-          <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">
-            {currentUser.name.charAt(0)}
+      {/* Grid inferior / Calendario pequeño si aplica (Educador) o Logout */}
+      <div className="mt-auto flex flex-col gap-3">
+        {currentUser.role === 'educator' && (
+           <div className="w-16 h-16 bg-[#FCB400] rounded-2xl flex items-center justify-center shadow-inner cursor-pointer hover:scale-105 transition-transform">
+            <CalendarIcon className="w-8 h-8 text-black" />
           </div>
-          <div className="flex flex-col overflow-hidden">
-            <span className="text-sm font-bold truncate">{currentUser.name}</span>
-            <span className="text-[10px] text-muted-foreground uppercase">{currentUser.role}</span>
-          </div>
-        </div>
+        )}
+        
         <button 
           onClick={handleLogout}
-          className="w-full flex items-center justify-center gap-2 px-4 py-2 text-white border border-white/10 hover:bg-destructive hover:border-destructive transition-all rounded-lg text-sm font-bold"
+          className="w-16 h-12 bg-red-500/20 text-red-500 hover:bg-red-500 hover:text-white rounded-[1.5rem] flex items-center justify-center transition-all"
+          title="Cerrar Sesión"
         >
-          <LogOut className="w-4 h-4" />
-          <span>SALIR</span>
+          <LogOut className="w-6 h-6" />
         </button>
       </div>
     </aside>
