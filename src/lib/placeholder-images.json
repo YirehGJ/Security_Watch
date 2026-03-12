@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "campus-map",
+      "description": "Aerial view of a modern university campus layout",
+      "imageUrl": "https://picsum.photos/seed/campus-map/1200/800",
+      "imageHint": "campus map"
+    },
+    {
+      "id": "news-1",
+      "description": "University research building at dusk",
+      "imageUrl": "https://picsum.photos/seed/uni-news1/800/400",
+      "imageHint": "university building"
+    },
+    {
+      "id": "news-2",
+      "description": "Students collaborating in a tech lab",
+      "imageUrl": "https://picsum.photos/seed/uni-news2/800/400",
+      "imageHint": "students laboratory"
+    }
+  ]
 }
