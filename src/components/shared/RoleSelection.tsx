@@ -20,10 +20,12 @@ export const RoleSelection = () => {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-4 space-y-12 bg-[#0d0221]">
-      <div className="text-center space-y-2 animate-in fade-in slide-in-from-bottom-4 duration-700">
-        <WolfLogo className="w-32 h-32 mx-auto mb-6" />
-        <h1 className="text-7xl font-black tracking-tighter text-white italic">SECURITY WATCH</h1>
-        <p className="text-xl font-bold tracking-[0.4em] text-[#FCB400] uppercase">Advanced Shield System</p>
+      <div className="text-center space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-1000">
+        <WolfLogo className="w-40 h-40 mx-auto" />
+        <div className="space-y-2">
+          <h1 className="text-7xl font-black tracking-tighter text-white italic">SECURITY WATCH</h1>
+          <p className="text-xl font-bold tracking-[0.6em] text-[#FCB400] uppercase opacity-80">Advanced Shield System</p>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-6xl animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200">
