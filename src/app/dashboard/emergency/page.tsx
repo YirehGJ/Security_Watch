@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { DashboardLayout } from '@/components/shared/DashboardLayout';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { 
   ShieldAlert, 
@@ -11,7 +11,9 @@ import {
   AlertTriangle,
   Bell,
   Send,
-  Radio
+  Radio,
+  ClipboardList,
+  Ticket as TicketIcon
 } from 'lucide-react';
 import { useStore, Ticket, Severity } from '@/lib/store';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
@@ -79,6 +81,7 @@ export default function EmergencyDashboard() {
                       ticket.severity === 'ALTO' ? 'bg-red-600 text-white' : 
                       ticket.severity === 'MEDIO' ? 'bg-blue-600 text-white' : 'bg-[#FCB400] text-black'
                     }`}>{ticket.severity}</span>
+                    {ticket.type === 'REPORTE' ? <ClipboardList className="w-4 h-4 opacity-50" /> : <TicketIcon className="w-4 h-4 opacity-50" />}
                   </div>
                   <h4 className="font-black text-lg leading-tight uppercase italic">{ticket.title}</h4>
                   <div className="flex items-center gap-2 mt-4 text-[10px] opacity-60 font-black tracking-widest">
@@ -107,7 +110,9 @@ export default function EmergencyDashboard() {
                       </div>
                       <div>
                         <h2 className="text-3xl font-black text-slate-900 leading-none uppercase italic tracking-tighter">{selectedTicket.title}</h2>
-                        <p className="text-[10px] text-slate-400 font-bold tracking-[0.3em] uppercase mt-2">Reportado por {selectedTicket.userName}</p>
+                        <p className="text-[10px] text-slate-400 font-bold tracking-[0.3em] uppercase mt-2">
+                          {selectedTicket.type === 'TICKET' ? 'Ticket de' : 'Reporte de'} {selectedTicket.userName}
+                        </p>
                       </div>
                     </div>
                     <div className="p-8 bg-slate-50 rounded-[2rem] border border-slate-100 shadow-inner">
@@ -115,8 +120,8 @@ export default function EmergencyDashboard() {
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
-                        <p className="text-[10px] text-slate-400 font-black uppercase tracking-widest mb-1">Fecha Reporte</p>
-                        <p className="text-xs font-bold text-slate-900">{new Date(selectedTicket.createdAt).toLocaleString()}</p>
+                        <p className="text-[10px] text-slate-400 font-black uppercase tracking-widest mb-1">Ubicación</p>
+                        <p className="text-xs font-bold text-slate-900">{selectedTicket.location}</p>
                       </div>
                       <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
                         <p className="text-[10px] text-slate-400 font-black uppercase tracking-widest mb-1">Severidad</p>
@@ -144,7 +149,7 @@ export default function EmergencyDashboard() {
           </Card>
         </div>
 
-        {/* Botón Flotante Alerta Global - Campana Roja */}
+        {/* Botón Flotante Alerta Global */}
         <div className="fixed bottom-12 right-12 z-50">
           <Button 
             onClick={() => setShowAlertModal(true)}
@@ -190,7 +195,7 @@ export default function EmergencyDashboard() {
               <Textarea 
                 value={alertForm.body}
                 onChange={(e) => setAlertForm({ ...alertForm, body: e.target.value })}
-                placeholder="Escriba las acciones inmediatas que deben tomar los usuarios..."
+                placeholder="Escriba las acciones inmediatas..."
                 className="bg-white/5 border-white/10 rounded-[2rem] min-h-[150px] placeholder:text-white/20 text-base font-medium leading-relaxed"
               />
             </div>

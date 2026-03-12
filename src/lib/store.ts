@@ -22,6 +22,7 @@ export interface Ticket {
   location?: string;
   status: 'pending' | 'resolved';
   createdAt: string;
+  type: 'TICKET' | 'REPORTE';
 }
 
 export interface News {
@@ -64,6 +65,7 @@ export const useStore = create<AppStore>((set) => ({
       location: 'Bloque A',
       status: 'pending',
       createdAt: new Date().toISOString(),
+      type: 'TICKET',
     }
   ],
   news: [
