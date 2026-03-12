@@ -81,7 +81,7 @@ export const Sidebar = () => {
 
   return (
     <>
-      <aside className="w-24 flex flex-col items-center py-6 gap-4 z-50 bg-[#0d0221]">
+      <aside className="w-24 flex flex-col items-center py-6 gap-4 z-50 bg-[#0d0221] border-r border-white/5">
         <div className="w-16 h-16 bg-[#FCB400] rounded-2xl flex items-center justify-center shadow-[0_0_20px_rgba(252,180,0,0.4)] mb-4">
           <WolfLogo className="w-10 h-10 text-black" />
         </div>
