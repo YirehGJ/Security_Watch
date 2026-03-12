@@ -69,10 +69,10 @@ export const Sidebar = () => {
   );
 
   return (
-    <aside className="w-20 h-screen flex flex-col items-center py-8 z-50 bg-black neon-sidebar-glow shrink-0 overflow-hidden">
+    <aside className="w-20 h-screen flex flex-col items-center py-8 z-50 bg-black neon-sidebar-glow shrink-0 overflow-visible">
       {/* Logo Section */}
       <div className="mb-10 shrink-0">
-        <WolfLogo className="w-14 h-14" />
+        <WolfLogo className="w-16 h-16" />
       </div>
 
       {/* Navigation Items */}
