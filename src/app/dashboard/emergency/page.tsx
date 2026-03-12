@@ -20,7 +20,7 @@ import {
   Siren
 } from 'lucide-react';
 import { useStore, Ticket, Severity } from '@/lib/store';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -29,7 +29,7 @@ import { cn } from '@/lib/utils';
 export default function EmergencyDashboard() {
   const { tickets, updateTicket, filterSeverity, setActiveAlert } = useStore();
   const [selectedTicket, setSelectedTicket] = useState<Ticket | null>(null);
-  const [showAlertPopover, setShowAlertPopover] = useState(false);
+  const [showAlertModal, setShowAlertModal] = useState(false);
   const [alertForm, setAlertForm] = useState({ title: '', body: '', severity: 'ALTO' as Severity });
   
   // Simulación de despacho local para la vista previa
@@ -48,7 +48,7 @@ export default function EmergencyDashboard() {
   const handleSendGlobalAlert = () => {
     if (!alertForm.title || !alertForm.body) return;
     setActiveAlert(alertForm);
-    setShowAlertPopover(false);
+    setShowAlertModal(false);
     setAlertForm({ title: '', body: '', severity: 'ALTO' });
   };
 
@@ -210,19 +210,16 @@ export default function EmergencyDashboard() {
         </div>
 
         <div className="fixed bottom-12 right-12 z-50">
-          <Popover open={showAlertPopover} onOpenChange={setShowAlertPopover}>
-            <PopoverTrigger asChild>
+          <Dialog open={showAlertModal} onOpenChange={setShowAlertModal}>
+            <DialogTrigger asChild>
               <Button 
                 className="w-24 h-24 rounded-full bg-red-600 hover:bg-white text-white hover:text-red-600 shadow-[0_0_50px_rgba(220,38,38,0.5)] border-8 border-black flex items-center justify-center transition-all hover:scale-110 group"
               >
                 <Bell className="w-12 h-12 fill-current animate-bounce" />
               </Button>
-            </PopoverTrigger>
-            <PopoverContent 
-              side="top" 
-              align="end" 
-              sideOffset={25}
-              className="bg-slate-950 border-red-600 border-4 rounded-[2.5rem] text-white p-6 w-[450px] shadow-[0_0_100px_rgba(220,38,38,0.4)] backdrop-blur-2xl"
+            </DialogTrigger>
+            <DialogContent 
+              className="bg-slate-950 border-red-600 border-4 rounded-[2.5rem] text-white p-6 w-[450px] shadow-[0_0_100px_rgba(220,38,38,0.4)] backdrop-blur-2xl border-none outline-none"
             >
               <div className="space-y-6">
                 <h3 className="text-xl font-black uppercase text-red-500 italic tracking-tighter flex items-center gap-3">
@@ -272,8 +269,8 @@ export default function EmergencyDashboard() {
                   <Send className="w-6 h-6 mr-3" /> ACTIVAR FRECUENCIA
                 </Button>
               </div>
-            </PopoverContent>
-          </Popover>
+            </DialogContent>
+          </Dialog>
         </div>
       </div>
     </DashboardLayout>
