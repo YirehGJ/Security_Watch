@@ -1,4 +1,3 @@
-
 import { create } from 'zustand';
 
 export type Role = 'student' | 'educator' | 'emergency';
@@ -25,7 +24,6 @@ export interface Ticket {
   location?: string;
   status: 'pending' | 'resolved' | 'archived';
   createdAt: string;
-  aiAnalysis?: string;
 }
 
 export interface News {
@@ -70,20 +68,20 @@ export const useStore = create<AppStore>((set) => ({
       id: 't1',
       userId: '3',
       userName: 'Jane Doe',
-      title: 'Suspicious Activity',
-      description: 'Found an unlocked door in the chemistry lab building after hours.',
+      title: 'Actividad Sospechosa',
+      description: 'Se encontró una puerta sin llave en el edificio de laboratorios fuera de horario.',
       type: 'emergency',
       severity: 'MEDIO',
-      location: 'Science Block B',
+      location: 'Bloque de Ciencias B',
       status: 'pending',
       createdAt: new Date().toISOString(),
     }
   ],
   news: [
-    { id: 'n1', title: 'New Science Wing Opening', content: 'Join us for the inauguration of our state-of-the-art facility next Monday.', date: '2024-05-20', author: 'Dr. Smith' }
+    { id: 'n1', title: 'Nueva Ala de Ciencias', content: 'Acompáñanos en la inauguración de nuestras nuevas instalaciones el próximo lunes.', date: '2024-05-20', author: 'Dr. Smith' }
   ],
   alerts: [
-    { id: 'a1', title: 'Incendio en Laboratorio', body: 'Evacuen inmediatamente el Bloque C.', severity: 'ALTO', target: 'All Campus', createdAt: new Date().toISOString() }
+    { id: 'a1', title: 'Incendio en Laboratorio', body: 'Evacuen inmediatamente el Bloque C.', severity: 'ALTO', target: 'Todo el Campus', createdAt: new Date().toISOString() }
   ],
   setCurrentUser: (user) => set({ currentUser: user }),
   addTicket: (ticket) => set((state) => ({ tickets: [ticket, ...state.tickets] })),

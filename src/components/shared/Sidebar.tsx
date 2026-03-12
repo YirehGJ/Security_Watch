@@ -1,4 +1,3 @@
-
 'use client';
 
 import React from 'react';
@@ -8,13 +7,7 @@ import { useStore } from '@/lib/store';
 import { WolfLogo } from './WolfLogo';
 import { 
   LayoutDashboard, 
-  Map as MapIcon, 
-  Bell, 
   User, 
-  ShieldAlert, 
-  Ticket, 
-  Newspaper, 
-  Calendar,
   LogOut,
   ChevronRight
 } from 'lucide-react';
@@ -34,21 +27,14 @@ export const Sidebar = () => {
 
   const menuItems = {
     student: [
-      { name: 'Dashboard', icon: <LayoutDashboard className="w-5 h-5" />, href: '/dashboard/student' },
-      { name: 'Reports', icon: <ShieldAlert className="w-5 h-5" />, href: '/dashboard/student/reports' },
-      { name: 'Tickets', icon: <Ticket className="w-5 h-5" />, href: '/dashboard/student/tickets' },
-      { name: 'Profile', icon: <User className="w-5 h-5" />, href: '/dashboard/student/profile' },
+      { name: 'Panel Principal', icon: <LayoutDashboard className="w-5 h-5" />, href: '/dashboard/student' },
+      { name: 'Perfil', icon: <User className="w-5 h-5" />, href: '/dashboard/student/profile' },
     ],
     educator: [
-      { name: 'Dashboard', icon: <LayoutDashboard className="w-5 h-5" />, href: '/dashboard/educator' },
-      { name: 'Manage Tickets', icon: <Ticket className="w-5 h-5" />, href: '/dashboard/educator/tickets' },
-      { name: 'Campus News', icon: <Newspaper className="w-5 h-5" />, href: '/dashboard/educator/news' },
-      { name: 'Schedule', icon: <Calendar className="w-5 h-5" />, href: '/dashboard/educator/schedule' },
+      { name: 'Panel Principal', icon: <LayoutDashboard className="w-5 h-5" />, href: '/dashboard/educator' },
     ],
     emergency: [
-      { name: 'Control Center', icon: <LayoutDashboard className="w-5 h-5" />, href: '/dashboard/emergency' },
-      { name: 'Incident Map', icon: <MapIcon className="w-5 h-5" />, href: '/dashboard/emergency/map' },
-      { name: 'Broadcast', icon: <Bell className="w-5 h-5" />, href: '/dashboard/emergency/broadcast' },
+      { name: 'Centro de Control', icon: <LayoutDashboard className="w-5 h-5" />, href: '/dashboard/emergency' },
     ],
   };
 
