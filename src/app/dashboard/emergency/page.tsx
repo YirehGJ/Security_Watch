@@ -13,7 +13,11 @@ import {
   Send,
   Radio,
   ClipboardList,
-  Ticket as TicketIcon
+  Ticket as TicketIcon,
+  Shield,
+  Flame,
+  Activity,
+  Siren
 } from 'lucide-react';
 import { useStore, Ticket, Severity } from '@/lib/store';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -27,6 +31,9 @@ export default function EmergencyDashboard() {
   const [selectedTicket, setSelectedTicket] = useState<Ticket | null>(null);
   const [showAlertPopover, setShowAlertPopover] = useState(false);
   const [alertForm, setAlertForm] = useState({ title: '', body: '', severity: 'ALTO' as Severity });
+  
+  // Simulación de despacho local para la vista previa
+  const [dispatched, setDispatched] = useState<string[]>([]);
 
   const filteredTickets = tickets.filter(t => 
     t.status === 'pending' && (filterSeverity === 'ALL' || t.severity === filterSeverity)
@@ -35,6 +42,7 @@ export default function EmergencyDashboard() {
   const resolveTicket = (id: string) => {
     updateTicket(id, { status: 'resolved' });
     setSelectedTicket(null);
+    setDispatched([]);
   };
 
   const handleSendGlobalAlert = () => {
@@ -43,6 +51,18 @@ export default function EmergencyDashboard() {
     setShowAlertPopover(false);
     setAlertForm({ title: '', body: '', severity: 'ALTO' });
   };
+
+  const toggleDispatch = (unit: string) => {
+    setDispatched(prev => 
+      prev.includes(unit) ? prev.filter(u => u !== unit) : [...prev, unit]
+    );
+  };
+
+  const authorityUnits = [
+    { id: 'police', label: 'Policía / Seguridad', icon: Shield, color: 'text-blue-500', glow: 'shadow-[0_0_20px_rgba(59,130,246,0.3)]' },
+    { id: 'fire', label: 'Cuerpo de Bomberos', icon: Flame, color: 'text-orange-500', glow: 'shadow-[0_0_20px_rgba(249,115,22,0.3)]' },
+    { id: 'medical', label: 'Servicio Médico', icon: Activity, color: 'text-green-500', glow: 'shadow-[0_0_20px_rgba(34,197,94,0.3)]' },
+  ];
 
   return (
     <DashboardLayout>
@@ -69,7 +89,10 @@ export default function EmergencyDashboard() {
               {filteredTickets.map(ticket => (
                 <div 
                   key={ticket.id} 
-                  onClick={() => setSelectedTicket(ticket)}
+                  onClick={() => {
+                    setSelectedTicket(ticket);
+                    setDispatched([]);
+                  }}
                   className={cn(
                     "p-6 rounded-[2rem] cursor-pointer transition-all duration-300 border-2",
                     selectedTicket?.id === ticket.id 
@@ -97,7 +120,7 @@ export default function EmergencyDashboard() {
           <Card className="lg:col-span-8 bg-black/40 border-2 border-white/5 rounded-[3rem] flex flex-col overflow-hidden shadow-2xl backdrop-blur-xl">
             <CardContent className="flex-1 p-10">
               {selectedTicket ? (
-                <div className="h-full flex flex-col space-y-8 animate-in fade-in duration-500">
+                <div className="h-full flex flex-col space-y-6 animate-in fade-in duration-500">
                   <div className="space-y-6">
                     <div className="flex items-center gap-6">
                       <div className={cn(
@@ -115,25 +138,62 @@ export default function EmergencyDashboard() {
                         </p>
                       </div>
                     </div>
-                    <div className="p-8 bg-black/60 rounded-[2.5rem] border-2 border-white/5 shadow-inner">
-                      <p className="text-lg text-slate-300 leading-relaxed font-medium italic">"{selectedTicket.description}"</p>
+                    
+                    <div className="p-6 bg-black/60 rounded-[2.5rem] border-2 border-white/5 shadow-inner">
+                      <p className="text-base text-slate-300 leading-relaxed font-medium italic">"{selectedTicket.description}"</p>
                     </div>
+
                     <div className="grid grid-cols-2 gap-4">
-                      <div className="p-5 bg-black/40 rounded-2xl border border-white/5">
-                        <p className="text-[10px] text-slate-500 font-black uppercase tracking-widest mb-1">Ubicación Registrada</p>
+                      <div className="p-4 bg-black/40 rounded-2xl border border-white/5">
+                        <p className="text-[9px] text-slate-500 font-black uppercase tracking-widest mb-1">Ubicación Registrada</p>
                         <p className="text-xs font-bold text-white uppercase tracking-tight">{selectedTicket.location}</p>
                       </div>
-                      <div className="p-5 bg-black/40 rounded-2xl border border-white/5">
-                        <p className="text-[10px] text-slate-500 font-black uppercase tracking-widest mb-1">Impacto Evaluado</p>
+                      <div className="p-4 bg-black/40 rounded-2xl border border-white/5">
+                        <p className="text-[9px] text-slate-500 font-black uppercase tracking-widest mb-1">Impacto Evaluado</p>
                         <p className="text-xs font-bold text-white uppercase tracking-tight">{selectedTicket.severity}</p>
+                      </div>
+                    </div>
+
+                    {/* Checklist de Despacho de Autoridades */}
+                    <div className="space-y-3 pt-2">
+                      <h4 className="text-[10px] font-black text-[#FCB400] uppercase tracking-[0.3em] ml-1">Protocolo de Despliegue de Autoridades</h4>
+                      <div className="grid grid-cols-3 gap-3">
+                        {authorityUnits.map((unit) => (
+                          <button
+                            key={unit.id}
+                            onClick={() => toggleDispatch(unit.id)}
+                            className={cn(
+                              "relative flex flex-col items-center justify-center p-5 rounded-[2rem] border-2 transition-all group overflow-hidden",
+                              dispatched.includes(unit.id) 
+                                ? "bg-slate-900 border-white text-white " + unit.glow
+                                : "bg-white/5 border-transparent hover:border-white/10 text-slate-500"
+                            )}
+                          >
+                            <unit.icon className={cn(
+                              "w-7 h-7 mb-3 transition-transform group-hover:scale-110",
+                              dispatched.includes(unit.id) ? unit.color : "opacity-30"
+                            )} />
+                            <span className={cn(
+                              "text-[9px] font-black uppercase tracking-tighter text-center",
+                              dispatched.includes(unit.id) ? "text-white" : "text-slate-600"
+                            )}>
+                              {unit.label}
+                            </span>
+                            {dispatched.includes(unit.id) && (
+                              <div className="absolute top-2 right-2">
+                                <Siren className={cn("w-3 h-3 animate-pulse", unit.color)} />
+                              </div>
+                            )}
+                          </button>
+                        ))}
                       </div>
                     </div>
                   </div>
 
-                  <div className="mt-auto">
+                  <div className="mt-auto pt-4">
                     <Button 
                       onClick={() => resolveTicket(selectedTicket.id)}
-                      className="w-full bg-green-500 hover:bg-white text-black font-black py-10 rounded-3xl shadow-[0_15px_30px_rgba(34,197,94,0.3)] text-xl uppercase tracking-tighter transition-all hover:scale-[1.02]"
+                      className="w-full bg-green-500 hover:bg-white text-black font-black py-8 rounded-3xl shadow-[0_15px_30px_rgba(34,197,94,0.3)] text-xl uppercase tracking-tighter transition-all hover:scale-[1.01]"
                     >
                       <CheckCircle2 className="w-8 h-8 mr-4" /> Finalizar Incidencia
                     </Button>
