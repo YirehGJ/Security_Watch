@@ -14,8 +14,7 @@ import {
   ClipboardList,
   AlertTriangle,
   Filter,
-  Send,
-  ShieldAlert
+  Send
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Calendar } from '@/components/ui/calendar';
@@ -64,87 +63,75 @@ export const Sidebar = () => {
     setShowReportModal(false);
   };
 
-  // Determine current role (fallback to student for UI if null during transitions)
   const role = currentUser?.role || 'student';
+
+  const NavButton = ({ href, icon: Icon, title, onClick, active }: { href?: string, icon: any, title: string, onClick?: () => void, active?: boolean }) => {
+    const content = (
+      <div className={cn(
+        "w-12 h-12 flex items-center justify-center rounded-xl transition-all duration-300 shrink-0",
+        active 
+          ? "bg-[#FCB400] text-black shadow-[0_0_20px_rgba(252,180,0,0.5)]" 
+          : "bg-white/5 text-[#FCB400] hover:bg-white/10"
+      )}>
+        <Icon className="w-5 h-5" />
+      </div>
+    );
+
+    if (onClick) {
+      return <button onClick={onClick} title={title} className="group outline-none">{content}</button>;
+    }
+
+    return <Link href={href || '#'} title={title} className="outline-none">{content}</Link>;
+  };
 
   const renderFilterButton = (severity: Severity, colorClass: string) => (
     <button
       onClick={() => setFilterSeverity(filterSeverity === severity ? 'ALL' : severity)}
       className={cn(
-        "w-14 h-14 flex items-center justify-center rounded-2xl transition-all duration-300 border-2",
+        "w-12 h-12 flex items-center justify-center rounded-xl transition-all duration-300 border-2 shrink-0 outline-none",
         filterSeverity === severity 
-          ? `${colorClass} text-white border-white scale-110 shadow-[0_0_15px_rgba(255,255,255,0.4)]` 
+          ? `${colorClass} text-white border-white scale-105 shadow-[0_0_15px_rgba(255,255,255,0.4)]` 
           : "bg-white/5 text-slate-500 border-transparent hover:bg-white/10"
       )}
       title={`Filtrar ${severity}`}
     >
-      <Filter className="w-5 h-5" />
+      <Filter className="w-4 h-4" />
     </button>
   );
 
   return (
     <>
-      <aside className="w-24 min-h-screen flex flex-col items-center py-8 gap-6 z-50 bg-[#0d0221] border-r border-white/5 shadow-[20px_0_50px_rgba(0,0,0,0.3)]">
+      <aside className="w-20 h-screen flex flex-col items-center py-6 z-50 bg-[#0d0221] border-r border-white/5 shrink-0 overflow-hidden">
         {/* Logo Section */}
-        <div className="w-16 h-16 bg-[#FCB400] rounded-2xl flex items-center justify-center shadow-[0_0_30px_rgba(252,180,0,0.3)] mb-4 shrink-0">
-          <WolfLogo className="w-10 h-10 text-black" />
+        <div className="w-12 h-12 bg-[#FCB400] rounded-xl flex items-center justify-center shadow-[0_0_30px_rgba(252,180,0,0.3)] mb-8 shrink-0">
+          <WolfLogo className="w-8 h-8 text-black" />
         </div>
 
         {/* Navigation Items */}
-        <nav className="flex-1 flex flex-col gap-4">
-          <Link 
+        <nav className="flex-1 flex flex-col gap-3 items-center w-full overflow-hidden">
+          <NavButton 
             href={`/dashboard/${role}`}
-            className={cn(
-              "w-14 h-14 flex items-center justify-center rounded-2xl transition-all duration-300",
-              pathname === `/dashboard/${role}` 
-                ? "bg-[#FCB400] text-black shadow-[0_0_20px_rgba(252,180,0,0.5)]" 
-                : "bg-white/5 text-[#FCB400] hover:bg-white/10"
-            )}
+            icon={LayoutDashboard}
             title="Dashboard"
-          >
-            <LayoutDashboard className="w-6 h-6" />
-          </Link>
+            active={pathname === `/dashboard/${role}`}
+          />
 
           {role === 'student' && (
             <>
-              <button 
-                onClick={() => setShowTicketModal(true)}
-                className="w-14 h-14 flex items-center justify-center rounded-2xl bg-white/5 text-[#FCB400] hover:bg-[#FCB400] hover:text-black transition-all group"
-                title="Generar Ticket"
-              >
-                <TicketIcon className="w-6 h-6" />
-              </button>
-              <button 
-                onClick={() => setShowReportModal(true)}
-                className="w-14 h-14 flex items-center justify-center rounded-2xl bg-white/5 text-[#FCB400] hover:bg-red-600 hover:text-white transition-all"
-                title="Hacer Reporte"
-              >
-                <ClipboardList className="w-6 h-6" />
-              </button>
+              <NavButton icon={TicketIcon} title="Generar Ticket" onClick={() => setShowTicketModal(true)} />
+              <NavButton icon={ClipboardList} title="Hacer Reporte" onClick={() => setShowReportModal(true)} />
             </>
           )}
 
           {role === 'educator' && (
             <>
-              <button 
-                className="w-14 h-14 flex items-center justify-center rounded-2xl bg-white/5 text-[#FCB400] hover:bg-white/10 transition-all"
-                title="Tickets Recibidos"
-              >
-                <TicketIcon className="w-6 h-6" />
-              </button>
-              <button 
-                onClick={() => setShowReportModal(true)}
-                className="w-14 h-14 flex items-center justify-center rounded-2xl bg-white/5 text-[#FCB400] hover:bg-red-600 hover:text-white transition-all"
-                title="Hacer Reporte"
-              >
-                <AlertTriangle className="w-6 h-6" />
-              </button>
+              <NavButton icon={TicketIcon} title="Tickets Recibidos" onClick={() => {}} />
+              <NavButton icon={AlertTriangle} title="Hacer Reporte" onClick={() => setShowReportModal(true)} />
             </>
           )}
 
           {role === 'emergency' && (
-            <div className="flex flex-col gap-4 mt-2 pt-6 border-t border-white/10">
-              <p className="text-[8px] font-black text-slate-500 uppercase tracking-widest text-center mb-1">Filtros</p>
+            <div className="flex flex-col gap-3 pt-4 border-t border-white/10 w-full items-center">
               {renderFilterButton('ALTO', 'bg-red-600')}
               {renderFilterButton('MEDIO', 'bg-blue-600')}
               {renderFilterButton('BAJO', 'bg-amber-500')}
@@ -153,30 +140,10 @@ export const Sidebar = () => {
         </nav>
 
         {/* Footer Actions */}
-        <div className="mt-auto flex flex-col gap-4 shrink-0 pb-4">
-          <button 
-            onClick={() => setShowCalendar(true)}
-            className="w-14 h-14 bg-white/5 text-[#FCB400] hover:bg-white/10 rounded-2xl flex items-center justify-center transition-all"
-            title="Calendario"
-          >
-            <CalendarIcon className="w-6 h-6" />
-          </button>
-
-          <Link 
-            href="/dashboard/student/profile"
-            className="w-14 h-14 bg-purple-500/10 text-purple-400 hover:bg-purple-500/20 rounded-2xl flex items-center justify-center transition-all"
-            title="Perfil"
-          >
-            <UserIcon className="w-6 h-6" />
-          </Link>
-          
-          <button 
-            onClick={handleLogout}
-            className="w-14 h-14 bg-red-500/10 text-red-500 hover:bg-red-600 hover:text-white rounded-2xl flex items-center justify-center transition-all"
-            title="Salir"
-          >
-            <LogOut className="w-6 h-6" />
-          </button>
+        <div className="flex flex-col gap-3 items-center shrink-0 pt-4 border-t border-white/10 w-full">
+          <NavButton icon={CalendarIcon} title="Calendario" onClick={() => setShowCalendar(true)} />
+          <NavButton href="/dashboard/student/profile" icon={UserIcon} title="Perfil" active={pathname === '/dashboard/student/profile'} />
+          <NavButton icon={LogOut} title="Salir" onClick={handleLogout} />
         </div>
       </aside>
 
@@ -192,7 +159,7 @@ export const Sidebar = () => {
         </DialogContent>
       </Dialog>
 
-      {/* Modal Ticket (Nombre, Descripción, Ubicación) */}
+      {/* Modal Ticket */}
       <Dialog open={showTicketModal} onOpenChange={setShowTicketModal}>
         <DialogContent className="bg-white border-none rounded-[3rem] p-10 text-slate-900 max-w-lg shadow-2xl">
           <DialogHeader>
@@ -235,7 +202,7 @@ export const Sidebar = () => {
         </DialogContent>
       </Dialog>
 
-      {/* Modal Reporte (Nombre, Descripción, Ubicación, Relevancia) */}
+      {/* Modal Reporte */}
       <Dialog open={showReportModal} onOpenChange={setShowReportModal}>
         <DialogContent className="bg-white border-none rounded-[3rem] p-10 text-slate-900 max-w-lg shadow-2xl border-l-[12px] border-l-red-600">
           <DialogHeader>

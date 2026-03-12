@@ -12,14 +12,14 @@ export const DashboardLayout = ({ children }: { children: React.ReactNode }) => 
   const { activeAlert, setActiveAlert } = useStore();
 
   return (
-    <div className="min-h-screen bg-[#0d0221] flex p-0 overflow-hidden font-body relative">
-      {/* Sidebar Permanente */}
+    <div className="h-screen bg-[#0d0221] flex p-0 overflow-hidden font-body relative">
+      {/* Sidebar Permanente - Siempre Visible y Fijo */}
       <Sidebar />
       
-      {/* Contenedor Principal Estilo Inset - Siempre visible al lado del sidebar */}
+      {/* Contenedor Principal Estilo Inset */}
       <div className="flex-1 flex flex-col relative my-4 mr-4 bg-white rounded-[3rem] shadow-[0_20px_80px_rgba(0,0,0,0.8)] overflow-hidden border-[10px] border-[#0d0221]">
         <main className="flex-1 p-8 lg:p-12 overflow-y-auto text-slate-900 scrollbar-hide">
-          <div className="animate-in fade-in slide-in-from-right-12 duration-1000 h-full">
+          <div className="animate-in fade-in slide-in-from-right-12 duration-1000">
             {children}
           </div>
         </main>
@@ -28,7 +28,7 @@ export const DashboardLayout = ({ children }: { children: React.ReactNode }) => 
       {/* Ventana Emergente de Alerta Global Crítica */}
       <Dialog open={!!activeAlert} onOpenChange={() => setActiveAlert(null)}>
         <DialogContent className={cn(
-          "border-[8px] text-white p-12 rounded-[3.5rem] max-w-2xl shadow-[0_0_150px_rgba(0,0,0,0.7)] z-[100]",
+          "border-[8px] text-white p-12 rounded-[3.5rem] max-w-2xl shadow-[0_0_150px_rgba(0,0,0,0.7)] z-[100] outline-none",
           activeAlert?.severity === 'ALTO' ? "bg-red-950 border-red-600" : 
           activeAlert?.severity === 'MEDIO' ? "bg-blue-950 border-blue-600" : "bg-amber-950 border-[#FCB400]"
         )}>
