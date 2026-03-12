@@ -16,7 +16,7 @@ import {
   Ticket as TicketIcon
 } from 'lucide-react';
 import { useStore, Ticket, Severity } from '@/lib/store';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -25,7 +25,7 @@ import { cn } from '@/lib/utils';
 export default function EmergencyDashboard() {
   const { tickets, updateTicket, filterSeverity, setActiveAlert } = useStore();
   const [selectedTicket, setSelectedTicket] = useState<Ticket | null>(null);
-  const [showAlertModal, setShowAlertModal] = useState(false);
+  const [showAlertPopover, setShowAlertPopover] = useState(false);
   const [alertForm, setAlertForm] = useState({ title: '', body: '', severity: 'ALTO' as Severity });
 
   const filteredTickets = tickets.filter(t => 
@@ -40,7 +40,7 @@ export default function EmergencyDashboard() {
   const handleSendGlobalAlert = () => {
     if (!alertForm.title || !alertForm.body) return;
     setActiveAlert(alertForm);
-    setShowAlertModal(false);
+    setShowAlertPopover(false);
     setAlertForm({ title: '', body: '', severity: 'ALTO' });
   };
 
@@ -57,7 +57,6 @@ export default function EmergencyDashboard() {
         </div>
 
         <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 min-h-0">
-          {/* Columna de Reportes */}
           <div className="lg:col-span-4 flex flex-col space-y-4">
             <div className="flex items-center justify-between px-2">
               <h3 className="font-black text-slate-500 text-[10px] uppercase tracking-[0.3em]">Cola de Incidencias</h3>
@@ -80,7 +79,7 @@ export default function EmergencyDashboard() {
                 >
                   <div className="flex justify-between items-start mb-3">
                     <span className={cn(
-                      "text-[9px] font-black px-2.5 py-1 rounded-full uppercase",
+                      "text-[9px] font-black px-2.5 py-1 rounded-full uppercase tracking-tighter",
                       ticket.severity === 'ALTO' ? 'bg-red-600 text-white' : 
                       ticket.severity === 'MEDIO' ? 'bg-blue-600 text-white' : 'bg-[#FCB400] text-black'
                     )}>{ticket.severity}</span>
@@ -95,8 +94,7 @@ export default function EmergencyDashboard() {
             </div>
           </div>
 
-          {/* Detalles del Reporte */}
-          <Card className="lg:col-span-8 bg-black/40 border-white/5 rounded-[3rem] flex flex-col overflow-hidden shadow-2xl backdrop-blur-xl">
+          <Card className="lg:col-span-8 bg-black/40 border-2 border-white/5 rounded-[3rem] flex flex-col overflow-hidden shadow-2xl backdrop-blur-xl">
             <CardContent className="flex-1 p-10">
               {selectedTicket ? (
                 <div className="h-full flex flex-col space-y-8 animate-in fade-in duration-500">
@@ -117,7 +115,7 @@ export default function EmergencyDashboard() {
                         </p>
                       </div>
                     </div>
-                    <div className="p-8 bg-white/5 rounded-[2.5rem] border border-white/10 shadow-inner">
+                    <div className="p-8 bg-black/60 rounded-[2.5rem] border-2 border-white/5 shadow-inner">
                       <p className="text-lg text-slate-300 leading-relaxed font-medium italic">"{selectedTicket.description}"</p>
                     </div>
                     <div className="grid grid-cols-2 gap-4">
@@ -151,67 +149,73 @@ export default function EmergencyDashboard() {
           </Card>
         </div>
 
-        {/* Botón Alerta Global Roja */}
         <div className="fixed bottom-12 right-12 z-50">
-          <Button 
-            onClick={() => setShowAlertModal(true)}
-            className="w-24 h-24 rounded-full bg-red-600 hover:bg-white text-white hover:text-red-600 shadow-[0_0_50px_rgba(220,38,38,0.5)] border-8 border-black flex items-center justify-center transition-all hover:scale-110 group"
-          >
-            <Bell className="w-12 h-12 fill-current animate-bounce" />
-          </Button>
+          <Popover open={showAlertPopover} onOpenChange={setShowAlertPopover}>
+            <PopoverTrigger asChild>
+              <Button 
+                className="w-24 h-24 rounded-full bg-red-600 hover:bg-white text-white hover:text-red-600 shadow-[0_0_50px_rgba(220,38,38,0.5)] border-8 border-black flex items-center justify-center transition-all hover:scale-110 group"
+              >
+                <Bell className="w-12 h-12 fill-current animate-bounce" />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent 
+              side="top" 
+              align="end" 
+              sideOffset={25}
+              className="bg-slate-950 border-red-600 border-4 rounded-[2.5rem] text-white p-6 w-[450px] shadow-[0_0_100px_rgba(220,38,38,0.4)] backdrop-blur-2xl"
+            >
+              <div className="space-y-6">
+                <h3 className="text-xl font-black uppercase text-red-500 italic tracking-tighter flex items-center gap-3">
+                  <AlertTriangle className="w-6 h-6" /> EMISIÓN GLOBAL CRÍTICA
+                </h3>
+                
+                <div className="space-y-4">
+                  <div className="space-y-2">
+                    <label className="text-[9px] font-black text-slate-500 uppercase tracking-[0.4em]">Protocolo</label>
+                    <Select value={alertForm.severity} onValueChange={(v: Severity) => setAlertForm({ ...alertForm, severity: v })}>
+                      <SelectTrigger className="bg-white/5 border-white/10 h-12 rounded-xl text-sm font-bold uppercase">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent className="bg-slate-900 border-white/10 text-white">
+                        <SelectItem value="ALTO">ALTA - EVACUACIÓN</SelectItem>
+                        <SelectItem value="MEDIO">MEDIA - PRECAUCIÓN</SelectItem>
+                        <SelectItem value="BAJO">BAJA - AVISO</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <label className="text-[9px] font-black text-slate-500 uppercase tracking-[0.4em]">Identificador</label>
+                    <Input 
+                      value={alertForm.title}
+                      onChange={(e) => setAlertForm({ ...alertForm, title: e.target.value })}
+                      placeholder="Ej. BLOQUEO SECTOR C"
+                      className="bg-white/5 border-white/10 h-12 rounded-xl placeholder:text-white/10 text-sm font-black uppercase"
+                    />
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <label className="text-[9px] font-black text-slate-500 uppercase tracking-[0.4em]">Instrucciones</label>
+                    <Textarea 
+                      value={alertForm.body}
+                      onChange={(e) => setAlertForm({ ...alertForm, body: e.target.value })}
+                      placeholder="Escriba el protocolo a seguir..."
+                      className="bg-white/5 border-white/10 rounded-xl min-h-[100px] placeholder:text-white/10 text-[11px] font-medium leading-relaxed"
+                    />
+                  </div>
+                </div>
+
+                <Button 
+                  onClick={handleSendGlobalAlert}
+                  className="w-full bg-red-600 text-white font-black py-7 rounded-2xl hover:bg-white hover:text-red-600 transition-all shadow-2xl text-lg uppercase tracking-tighter"
+                >
+                  <Send className="w-6 h-6 mr-3" /> ACTIVAR FRECUENCIA
+                </Button>
+              </div>
+            </PopoverContent>
+          </Popover>
         </div>
       </div>
-
-      <Dialog open={showAlertModal} onOpenChange={setShowAlertModal}>
-        <DialogContent className="bg-slate-950 border-red-600 border-4 rounded-[2.5rem] text-white p-6 max-w-xl shadow-[0_0_100px_rgba(220,38,38,0.3)]">
-          <DialogHeader>
-            <DialogTitle className="text-2xl font-black uppercase text-red-500 italic tracking-tighter flex items-center gap-3">
-              <AlertTriangle className="w-7 h-7" /> EMISIÓN CRÍTICA GLOBAL
-            </DialogTitle>
-          </DialogHeader>
-          <div className="space-y-4 py-4">
-            <div className="space-y-1.5">
-              <label className="text-[9px] font-black text-slate-500 uppercase tracking-[0.4em]">Nivel de Protocolo</label>
-              <Select value={alertForm.severity} onValueChange={(v: Severity) => setAlertForm({ ...alertForm, severity: v })}>
-                <SelectTrigger className="bg-white/5 border-white/10 h-12 rounded-xl text-base font-bold">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent className="bg-slate-900 border-white/10 text-white">
-                  <SelectItem value="ALTO">ALTA - EVACUACIÓN / BLOQUEO</SelectItem>
-                  <SelectItem value="MEDIO">MEDIA - PRECAUCIÓN ACTIVA</SelectItem>
-                  <SelectItem value="BAJO">BAJA - AVISO INFORMATIVO</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="space-y-1.5">
-              <label className="text-[9px] font-black text-slate-500 uppercase tracking-[0.4em]">Título de la Alerta</label>
-              <Input 
-                value={alertForm.title}
-                onChange={(e) => setAlertForm({ ...alertForm, title: e.target.value })}
-                placeholder="Ej. EVACUACIÓN BLOQUE A"
-                className="bg-white/5 border-white/10 h-12 rounded-xl placeholder:text-white/10 text-base font-bold uppercase text-white"
-              />
-            </div>
-            <div className="space-y-1.5">
-              <label className="text-[9px] font-black text-slate-500 uppercase tracking-[0.4em]">Instrucciones Tácticas</label>
-              <Textarea 
-                value={alertForm.body}
-                onChange={(e) => setAlertForm({ ...alertForm, body: e.target.value })}
-                placeholder="Escriba las acciones inmediatas..."
-                className="bg-white/5 border-white/10 rounded-xl min-h-[100px] placeholder:text-white/10 text-sm font-medium text-white"
-              />
-            </div>
-          </div>
-          <DialogFooter>
-            <Button 
-              onClick={handleSendGlobalAlert}
-              className="w-full bg-red-600 text-white font-black py-6 rounded-xl hover:bg-white hover:text-red-600 transition-all shadow-[0_10px_30px_rgba(220,38,38,0.4)] text-lg tracking-tighter"
-            >
-              <Send className="w-6 h-6 mr-3" /> ACTIVAR SEÑAL
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </DashboardLayout>
   );
 }
