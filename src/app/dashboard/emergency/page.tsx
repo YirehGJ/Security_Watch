@@ -13,7 +13,6 @@ import {
   Send,
   Radio,
   ClipboardList,
-  Ticket as TicketIcon,
   Shield,
   Flame,
   Activity,
@@ -35,8 +34,11 @@ export default function EmergencyDashboard() {
   // Simulación de despacho local para la vista previa
   const [dispatched, setDispatched] = useState<string[]>([]);
 
+  // CRÍTICO: Los de emergencia solo reciben REPORTES, nunca TICKETS
   const filteredTickets = tickets.filter(t => 
-    t.status === 'pending' && (filterSeverity === 'ALL' || t.severity === filterSeverity)
+    t.status === 'pending' && 
+    t.type === 'REPORTE' && 
+    (filterSeverity === 'ALL' || t.severity === filterSeverity)
   );
 
   const resolveTicket = (id: string) => {
@@ -81,7 +83,7 @@ export default function EmergencyDashboard() {
             <div className="flex items-center justify-between px-2">
               <h3 className="font-black text-slate-500 text-[10px] uppercase tracking-[0.3em]">Cola de Incidencias</h3>
               <span className="bg-red-500/10 text-red-500 text-[10px] font-black px-3 py-1 rounded-full border border-red-500/20">
-                {filteredTickets.length} ACTIVOS
+                {filteredTickets.length} REPORTES
               </span>
             </div>
             
@@ -106,7 +108,7 @@ export default function EmergencyDashboard() {
                       ticket.severity === 'ALTO' ? 'bg-red-600 text-white' : 
                       ticket.severity === 'MEDIO' ? 'bg-blue-600 text-white' : 'bg-[#FCB400] text-black'
                     )}>{ticket.severity}</span>
-                    {ticket.type === 'REPORTE' ? <ClipboardList className="w-4 h-4 opacity-40" /> : <TicketIcon className="w-4 h-4 opacity-40" />}
+                    <ClipboardList className="w-4 h-4 opacity-40" />
                   </div>
                   <h4 className="font-black text-base leading-tight uppercase italic">{ticket.title}</h4>
                   <div className="flex items-center gap-2 mt-4 text-[9px] text-slate-500 font-black tracking-widest uppercase">
@@ -134,7 +136,7 @@ export default function EmergencyDashboard() {
                       <div>
                         <h2 className="text-3xl font-black text-white leading-none uppercase italic tracking-tighter neon-text-amber">{selectedTicket.title}</h2>
                         <p className="text-[10px] text-slate-500 font-bold tracking-[0.3em] uppercase mt-2">
-                          {selectedTicket.type} POR {selectedTicket.userName}
+                          REPORTE POR {selectedTicket.userName}
                         </p>
                       </div>
                     </div>
