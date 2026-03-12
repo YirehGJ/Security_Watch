@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "campus-map",
-      "description": "Tactical blueprint of a campus facility with high contrast and tech aesthetic",
-      "imageUrl": "https://picsum.photos/seed/tactical-grid-99/1200/800",
-      "imageHint": "tactical blueprint"
+      "description": "Satellite night view of a city urban grid with glowing street lights and high contrast",
+      "imageUrl": "https://picsum.photos/seed/satellite-urban-77/1200/800",
+      "imageHint": "satellite city map"
     },
     {
       "id": "news-1",
