@@ -155,17 +155,17 @@ export default function EmergencyDashboard() {
       </div>
 
       <Dialog open={showAlertModal} onOpenChange={setShowAlertModal}>
-        <DialogContent className="bg-slate-950 border-red-600 border-4 rounded-[3rem] text-white p-10 max-w-2xl shadow-[0_0_100px_rgba(220,38,38,0.3)]">
+        <DialogContent className="bg-slate-950 border-red-600 border-4 rounded-[2.5rem] text-white p-6 max-w-xl shadow-[0_0_100px_rgba(220,38,38,0.3)]">
           <DialogHeader>
-            <DialogTitle className="text-4xl font-black uppercase text-red-500 italic tracking-tighter flex items-center gap-4">
-              <AlertTriangle className="w-10 h-10" /> EMISIÓN CRÍTICA GLOBAL
+            <DialogTitle className="text-2xl font-black uppercase text-red-500 italic tracking-tighter flex items-center gap-3">
+              <AlertTriangle className="w-7 h-7" /> EMISIÓN CRÍTICA GLOBAL
             </DialogTitle>
           </DialogHeader>
-          <div className="space-y-8 py-8">
-            <div className="space-y-3">
-              <label className="text-[10px] font-black text-slate-500 uppercase tracking-[0.4em]">Nivel de Protocolo</label>
+          <div className="space-y-4 py-4">
+            <div className="space-y-1.5">
+              <label className="text-[9px] font-black text-slate-500 uppercase tracking-[0.4em]">Nivel de Protocolo</label>
               <Select value={alertForm.severity} onValueChange={(v: Severity) => setAlertForm({ ...alertForm, severity: v })}>
-                <SelectTrigger className="bg-white/5 border-white/10 h-16 rounded-2xl text-lg font-bold">
+                <SelectTrigger className="bg-white/5 border-white/10 h-12 rounded-xl text-base font-bold">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="bg-slate-900 border-white/10 text-white">
@@ -175,31 +175,31 @@ export default function EmergencyDashboard() {
                 </SelectContent>
               </Select>
             </div>
-            <div className="space-y-3">
-              <label className="text-[10px] font-black text-slate-500 uppercase tracking-[0.4em]">Título de la Alerta</label>
+            <div className="space-y-1.5">
+              <label className="text-[9px] font-black text-slate-500 uppercase tracking-[0.4em]">Título de la Alerta</label>
               <Input 
                 value={alertForm.title}
                 onChange={(e) => setAlertForm({ ...alertForm, title: e.target.value })}
                 placeholder="Ej. EVACUACIÓN BLOQUE A"
-                className="bg-white/5 border-white/10 h-16 rounded-2xl placeholder:text-white/10 text-lg font-bold uppercase text-white"
+                className="bg-white/5 border-white/10 h-12 rounded-xl placeholder:text-white/10 text-base font-bold uppercase text-white"
               />
             </div>
-            <div className="space-y-3">
-              <label className="text-[10px] font-black text-slate-500 uppercase tracking-[0.4em]">Instrucciones Tácticas</label>
+            <div className="space-y-1.5">
+              <label className="text-[9px] font-black text-slate-500 uppercase tracking-[0.4em]">Instrucciones Tácticas</label>
               <Textarea 
                 value={alertForm.body}
                 onChange={(e) => setAlertForm({ ...alertForm, body: e.target.value })}
-                placeholder="Escriba las acciones inmediatas que deben tomar los usuarios..."
-                className="bg-white/5 border-white/10 rounded-[2.5rem] min-h-[150px] placeholder:text-white/10 text-base font-medium text-white"
+                placeholder="Escriba las acciones inmediatas..."
+                className="bg-white/5 border-white/10 rounded-xl min-h-[100px] placeholder:text-white/10 text-sm font-medium text-white"
               />
             </div>
           </div>
           <DialogFooter>
             <Button 
               onClick={handleSendGlobalAlert}
-              className="w-full bg-red-600 text-white font-black py-10 rounded-[2.5rem] hover:bg-white hover:text-red-600 transition-all shadow-[0_20px_60px_rgba(220,38,38,0.4)] text-2xl tracking-tighter"
+              className="w-full bg-red-600 text-white font-black py-6 rounded-xl hover:bg-white hover:text-red-600 transition-all shadow-[0_10px_30px_rgba(220,38,38,0.4)] text-lg tracking-tighter"
             >
-              <Send className="w-8 h-8 mr-4" /> ACTIVAR SEÑAL DE EMERGENCIA
+              <Send className="w-6 h-6 mr-3" /> ACTIVAR SEÑAL
             </Button>
           </DialogFooter>
         </DialogContent>
