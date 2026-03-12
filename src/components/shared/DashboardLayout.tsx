@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Sidebar } from './Sidebar';
-import { AlertOctagon, X } from 'lucide-react';
+import { AlertOctagon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useStore } from '@/lib/store';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -12,51 +12,52 @@ export const DashboardLayout = ({ children }: { children: React.ReactNode }) => 
   const { activeAlert, setActiveAlert } = useStore();
 
   return (
-    <div className="min-h-screen bg-[#0d0221] flex p-0 overflow-hidden font-body">
+    <div className="min-h-screen bg-[#0d0221] flex p-0 overflow-hidden font-body relative">
+      {/* Sidebar Permanente */}
       <Sidebar />
       
-      {/* Contenedor Principal Estilo Inset */}
-      <div className="flex-1 flex flex-col relative my-4 mr-4 bg-white rounded-[3rem] shadow-[0_20px_60px_rgba(0,0,0,0.6)] overflow-hidden border-8 border-[#0d0221]">
-        <main className="flex-1 p-10 overflow-y-auto text-slate-900 scrollbar-hide">
-          <div className="animate-in fade-in slide-in-from-right-8 duration-700 h-full">
+      {/* Contenedor Principal Estilo Inset - Siempre visible al lado del sidebar */}
+      <div className="flex-1 flex flex-col relative my-4 mr-4 bg-white rounded-[3rem] shadow-[0_20px_80px_rgba(0,0,0,0.8)] overflow-hidden border-[10px] border-[#0d0221]">
+        <main className="flex-1 p-8 lg:p-12 overflow-y-auto text-slate-900 scrollbar-hide">
+          <div className="animate-in fade-in slide-in-from-right-12 duration-1000 h-full">
             {children}
           </div>
         </main>
       </div>
 
-      {/* Ventana Emergente de Alerta Global */}
+      {/* Ventana Emergente de Alerta Global Crítica */}
       <Dialog open={!!activeAlert} onOpenChange={() => setActiveAlert(null)}>
         <DialogContent className={cn(
-          "border-[6px] text-white p-10 rounded-[3rem] max-w-xl shadow-[0_0_100px_rgba(0,0,0,0.5)]",
+          "border-[8px] text-white p-12 rounded-[3.5rem] max-w-2xl shadow-[0_0_150px_rgba(0,0,0,0.7)] z-[100]",
           activeAlert?.severity === 'ALTO' ? "bg-red-950 border-red-600" : 
           activeAlert?.severity === 'MEDIO' ? "bg-blue-950 border-blue-600" : "bg-amber-950 border-[#FCB400]"
         )}>
-          <DialogHeader className="flex flex-col items-center gap-6 text-center">
+          <DialogHeader className="flex flex-col items-center gap-8 text-center">
             <div className={cn(
-              "p-6 rounded-full animate-pulse shadow-2xl",
+              "p-8 rounded-full animate-pulse shadow-2xl",
               activeAlert?.severity === 'ALTO' ? "bg-red-600/20" : 
               activeAlert?.severity === 'MEDIO' ? "bg-blue-600/20" : "bg-amber-600/20"
             )}>
               <AlertOctagon className={cn(
-                "w-16 h-16",
+                "w-20 h-20",
                 activeAlert?.severity === 'ALTO' ? "text-red-500" : 
                 activeAlert?.severity === 'MEDIO' ? "text-blue-500" : "text-[#FCB400]"
               )} />
             </div>
-            <div className="space-y-2">
-              <p className="text-[10px] font-black tracking-[0.5em] uppercase opacity-60">Alerta de Seguridad Activa</p>
-              <DialogTitle className="text-4xl font-black uppercase tracking-tighter italic leading-none">
+            <div className="space-y-4">
+              <p className="text-[12px] font-black tracking-[0.6em] uppercase opacity-60">SISTEMA DE ALERTA GLOBAL</p>
+              <DialogTitle className="text-5xl font-black uppercase tracking-tighter italic leading-none">
                 {activeAlert?.title}
               </DialogTitle>
             </div>
-            <DialogDescription className="text-xl font-bold text-white leading-relaxed italic">
+            <DialogDescription className="text-2xl font-bold text-white leading-relaxed italic opacity-90">
               "{activeAlert?.body}"
             </DialogDescription>
             <Button 
               onClick={() => setActiveAlert(null)}
-              className="mt-6 bg-white text-black font-black hover:bg-slate-200 px-12 py-8 text-xl rounded-2xl shadow-xl transition-all hover:scale-105"
+              className="mt-8 bg-white text-black font-black hover:bg-slate-200 px-16 py-10 text-2xl rounded-2xl shadow-2xl transition-all hover:scale-110 uppercase tracking-tighter"
             >
-              CONFIRMAR RECEPCIÓN
+              ENTENDIDO / RECIBIDO
             </Button>
           </DialogHeader>
         </DialogContent>
