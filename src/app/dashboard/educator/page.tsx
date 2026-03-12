@@ -51,36 +51,36 @@ export default function EducatorDashboard() {
       </div>
 
       <Dialog open={showPostModal} onOpenChange={setShowPostModal}>
-        <DialogContent className="bg-slate-950 border-[#FCB400]/40 border-2 rounded-[3rem] text-white p-10 max-w-lg shadow-[0_0_50px_rgba(252,180,0,0.2)]">
+        <DialogContent className="bg-slate-950 border-[#FCB400]/40 border-2 rounded-[2.5rem] text-white p-8 max-w-lg shadow-[0_0_50px_rgba(252,180,0,0.2)]">
           <DialogHeader>
-            <DialogTitle className="text-3xl font-black uppercase text-[#FCB400] italic tracking-tighter neon-text-amber">Nueva Noticia Campus</DialogTitle>
+            <DialogTitle className="text-2xl font-black uppercase text-[#FCB400] italic tracking-tighter neon-text-amber">Nueva Noticia Campus</DialogTitle>
           </DialogHeader>
-          <div className="space-y-6 py-6">
-            <div className="space-y-3">
-              <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Encabezado de la noticia</label>
+          <div className="space-y-4 py-4">
+            <div className="space-y-1.5">
+              <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-1">Encabezado de la noticia</label>
               <Input 
                 value={newsForm.title}
                 onChange={(e) => setNewsForm({ ...newsForm, title: e.target.value })}
                 placeholder="Ej. Acceso restringido en pasillo sur"
-                className="rounded-2xl bg-white/5 border-white/10 h-14 focus:border-[#FCB400] font-bold text-white placeholder:text-white/20"
+                className="rounded-xl bg-white/5 border-white/10 h-12 focus:border-[#FCB400] font-bold text-white placeholder:text-white/20 text-sm"
               />
             </div>
-            <div className="space-y-3">
-              <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Contenido para los alumnos</label>
+            <div className="space-y-1.5">
+              <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-1">Contenido para los alumnos</label>
               <Textarea 
                 value={newsForm.content}
                 onChange={(e) => setNewsForm({ ...newsForm, content: e.target.value })}
                 placeholder="Detalle aquí las instrucciones o avisos..."
-                className="rounded-2xl bg-white/5 border-white/10 min-h-[150px] focus:border-[#FCB400] font-medium text-white placeholder:text-white/20"
+                className="rounded-xl bg-white/5 border-white/10 min-h-[100px] focus:border-[#FCB400] font-medium text-white placeholder:text-white/20 text-sm"
               />
             </div>
           </div>
           <DialogFooter>
             <Button 
               onClick={handlePostNews}
-              className="w-full bg-[#FCB400] text-black font-black py-8 rounded-2xl hover:bg-white transition-all shadow-2xl text-lg uppercase tracking-tight"
+              className="w-full bg-[#FCB400] text-black font-black py-6 rounded-xl hover:bg-white transition-all shadow-2xl text-lg uppercase tracking-tight"
             >
-              <Send className="w-6 h-6 mr-3" /> Distribuir a todos los Alumnos
+              <Send className="w-6 h-6 mr-3" /> Distribuir Novedad
             </Button>
           </DialogFooter>
         </DialogContent>
